@@ -84,9 +84,7 @@ var app: {
         };
         
         Tapdaq.init(options).then(function() {
-            Tapdaq.on(Tapdaq.events.didInitialize, function(event) {
-                // Tapdaq SDK has initialised
-            });
+            // Tapdaq SDK has initialised
         });
     }
 };
