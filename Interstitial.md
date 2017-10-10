@@ -121,7 +121,7 @@ If you are having any problems integrating, feel free to contact us on [support@
 ## What's next?
 
 Now that you have successfully integrated an interstitial into your app, what would you like to do next?
-
+ 
 - [[Integrate a banner ad|Banner]]
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
