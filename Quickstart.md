@@ -94,6 +94,16 @@ You can find your App ID and Client Key by logging into the Tapdaq Dashboard, an
 
 *Note: If your app supports iOS and Android, you will need to create two separate apps on the Tapdaq dashboard.*
 
+Build and run your app to check the integration was successful.
+
+```javascript
+cordova build ios 
+cordova run ios
+
+cordova build android
+cordova run android
+```
+
 ## 3. Display an advert
 
 To display an advert, please click on one of the following guides.
