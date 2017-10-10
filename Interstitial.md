@@ -41,7 +41,7 @@ var options = {
 To load an interstitial, add the following code into your application:
 
 ```javascript
-Tapdaq.on(Tapdaq.events.didInitialise, function(event) {
+Tapdaq.init(options).then(function() {
     Tapdaq
         .createAd(Ad.AdTypes.INTERSTITIAL)
         .forTag("main_menu")
@@ -59,13 +59,13 @@ To display the interstitial we recommend using the **didLoad()** listener. To do
 
 ```javascript
 var interstitialLoaded = function(event) {
-    if (event.target.getType() == Ad.AdTypes.INTERSTITIAL &&
-            event.target.getTag() == "main_menu") {
+    if (event.target.getType() === Ad.AdTypes.INTERSTITIAL &&
+            event.target.getTag() === "main_menu") {
         Tapdaq.showAd(Ad.AdTypes.INTERSTITIAL, "main_menu");
     }
 };
 
-Tapdaq.on(Tapdaq.events.didInitialise, function(event) {
+Tapdaq.init(options).then(function() {
     Tapdaq
         .createAd(Ad.AdTypes.INTERSTITIAL)
         .forTag("main_menu")
@@ -90,28 +90,30 @@ Build your application to iOS and Android, then run your application to test the
 If you wish to load another interstitial after you have shown one, implement *one* of the following options:
 
 ### A. Auto Reload all Ads
-To auto reload all ads using the same placement tag set the **Auto Reload** option in Tapdaq Settings, like so:
-![Interstitial - Auto Reload](https://storage.googleapis.com/tapdaq-site-assets/docs/unity/interstitial-autoreload.png)
 
-### B. Implement Delegate Event
-Add a delegate event for OnAdClosed, then call load within the delegate method like so:
-```C#
-// Subscribe to Tapdaq events
-private void OnEnable () {
-	TDCallbacks.AdClosed += OnAdClosed;
-}
+Unsupported
 
-// Unsubscribe from Tapdaq events
-private void OnDisable () {
-	TDCallbacks.AdClosed -= OnAdClosed;
-}
+### B. Implement Listener
+Add a listener for **didClose()**, then call load within the callback method like so:
 
-private void OnAdClosed(TDAdEvent e) {
-	if (e.IsInterstitialEvent ()) {
-		AdManager.LoadInterstitialWithTag (e.tag);
-	}
-}
+```javascript
+var interstitialClosed = function(event) {
+    if (event.target.getType() === Ad.AdTypes.INTERSTITIAL) {
+        Tapdaq.showAd(Ad.AdTypes.INTERSTITIAL, event.target.getTag());
+    }
+};
+
+Tapdaq.init(options).then(function() {
+    Tapdaq
+        .createAd(Ad.AdTypes.INTERSTITIAL)
+        .forTag("main_menu")
+        .then(function(interstitialAd) {
+			...
+	    	interstitialAd.on(Ad.events.didClose, interstitialClosed);
+        });
+});
 ```
+
 ## Need help?
 
 If you are having any problems integrating, feel free to contact us on [support@tapdaq.com](mailto:support@tapdaq.com) and we will be more than happy to help.
