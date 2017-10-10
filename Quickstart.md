@@ -71,7 +71,6 @@ var app: {
         this.receivedEvent('deviceready');
         
         var Tapdaq = cordova.require("cordova-plugin-tapdaq.Tapdaq");
-        var Ad = cordova.require("cordova-plugin-tapdaq.ads.Ad");
 
         var options = {
             ios: {
