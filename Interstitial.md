@@ -38,7 +38,7 @@ var options = {
 
 ## 2. Load the interstitial
 
-To load an interstitial, add the following code into your application:
+To load an interstitial, go back to where you initialised the Tapdaq SDK, then add the following code into your application:
 
 ```javascript
 Tapdaq.init(options).then(function() {
@@ -46,16 +46,14 @@ Tapdaq.init(options).then(function() {
         .createAd(Ad.AdTypes.INTERSTITIAL)
         .forTag("main_menu")
         .then(function(interstitialAd) {
-            // add listeners here
+            interstitialAd.load();
         });
 });
 ```
 
-The **didInitialise()** listener is invoked when the Tapdaq SDK has finished loading it's config, and is ready to begin loading ads.
-
 ## 3. Display the interstitial
 
-To display the interstitial we recommend using the **didLoad()** listener. To do this, create a callback method and subscribe it to the **didLoad()** listener.
+To display the interstitial we recommend using the **didLoad()** listener. To do this, create a callback method and subscribe it to the **didLoad()** listener before loading the ad.
 
 ```javascript
 var interstitialLoaded = function(event) {
@@ -71,6 +69,7 @@ Tapdaq.init(options).then(function() {
         .forTag("main_menu")
         .then(function(interstitialAd) {
             interstitialAd.on(Ad.events.didLoad, interstitialLoaded);
+	    interstitialAd.load();
         });
 });
 ```
@@ -99,7 +98,7 @@ Add a listener for **didClose()**, then call load within the callback method lik
 ```javascript
 var interstitialClosed = function(event) {
     if (event.target.getType() === Ad.AdTypes.INTERSTITIAL) {
-        Tapdaq.showAd(Ad.AdTypes.INTERSTITIAL, event.target.getTag());
+        Tapdaq.load(Ad.AdTypes.INTERSTITIAL, event.target.getTag());
     }
 };
 
@@ -108,8 +107,8 @@ Tapdaq.init(options).then(function() {
         .createAd(Ad.AdTypes.INTERSTITIAL)
         .forTag("main_menu")
         .then(function(interstitialAd) {
-			...
-			interstitialAd.on(Ad.events.didClose, interstitialClosed);
+		interstitialAd.on(Ad.events.didClose, interstitialClosed);
+		...
         });
 });
 ```
