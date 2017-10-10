@@ -109,7 +109,7 @@ Tapdaq.init(options).then(function() {
         .forTag("main_menu")
         .then(function(interstitialAd) {
 			...
-	    	interstitialAd.on(Ad.events.didClose, interstitialClosed);
+			interstitialAd.on(Ad.events.didClose, interstitialClosed);
         });
 });
 ```
