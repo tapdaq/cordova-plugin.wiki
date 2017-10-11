@@ -80,7 +80,7 @@ Tapdaq.init(options).then(function() {
 
 ## 4. Display the native ad
 
-To display the interstitial we recommend using the **didLoad()** listener. To do this, create a callback method and subscribe it to the didLoad() listener before loading the ad.
+To display the native ad we recommend using the **didLoad()** listener. To do this, create a callback method and subscribe it to the didLoad() listener before loading the ad.
 
 ```javascript
 var nativeAd;
