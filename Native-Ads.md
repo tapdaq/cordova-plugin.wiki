@@ -97,7 +97,7 @@ Tapdaq.init(options).then(function() {
         .forTag("ingame")
         .withContainer(adContainer, clickBtn);
 	
-	nativeAd.on(NativeAd.events.didLoad, nativeAdLoaded);
+    nativeAd.on(NativeAd.events.didLoad, nativeAdLoaded);
 
     nativeAd.load();
 });
