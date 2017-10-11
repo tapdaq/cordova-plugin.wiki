@@ -1,4 +1,4 @@
-# Debugging
+# Debugger
 
 #### Contents
 
