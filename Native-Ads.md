@@ -3,46 +3,77 @@
 #### Contents
 
 - [1. Register a placement tag](#1-register-a-placement-tag)
-- [2. Load the native ad](#2-load-the-native-ad)
-- [3. Fetch the native ad](#3-fetch-the-native-ad)
-- [4. Display the native ad](#4-display-the-native-ad)
-- [5. Sending the impression and click](#5-sending-the-impression-and-click)
-- [6. Native ad sizes](#6-native-ad-sizes)
+- [2. Setup the native ad container](#2-setup-the-native-ad-container)
+- [3. Load the native ad](#3-load-the-native-ad)
+- [4. Fetch the native ad](#4-fetch-the-native-ad)
+- [5. Display the native ad](#5-display-the-native-ad)
+- [6. Sending the impression and click](#6-sending-the-impression-and-click)
+- [7. Native ad sizes](#7-native-ad-sizes)
 
-Native ads are flexible ad units which are stored in a **TDNativeAd** variable.
+Native ads are flexible ad units which come in a variety of dimensions.
 
 ## 1. Register a placement tag
 
-To begin preparations for displaying a native ad, go back to your Settings panel, and make sure **TDAdType2x1Medium** has registered **ingame** tag:
+To begin preparations for displaying a native ad, go back to your **onDeviceReady()** method where you had setup the Tapdaq SDK, and add modify it to look like this:
 
-![Native Ad - Register Tag](https://storage.googleapis.com/tapdaq-site-assets/docs/unity/native-ad-register-tag.png)
+```javascript
+var NativeAd = cordova.require("cordova-plugin-tapdaq.ads.NativeAd");
 
-*Note: Here we use the example of a "ingame", but you can use any custom string e.g. "my_custom_tag". You can also add multiple placement tags by comma-separating them e.g. "ingame,my_custom_tag".*
+var options = {
+    ios: {
+        appId: "YOUR_IOS_APP_ID",
+        clientKey: "YOUR_IOS_CLIENT_KEY"
+    },
+    android: {
+        appId: "YOUR_ANDROID_APP_ID",
+        clientKey: "YOUR_ANDROID_CLIENT_KEY"
+    }, 
+    enabledPlacements: [
+        {
+            adType: NativeAd.AdTypes.AdType2x1Medium,
+            tags: ["ingame"]
+        }
+    ]
+};
+```
+        
+*Note: Here we use the example of a "ingame" placement tag, but you can use any custom string e.g. "my_custom_tag". You can also add multiple placement tags by adding them to the tags array e.g. ["ingame", "my_custom_tag"].*
 
-Here are a list of all the possible [[TDNativeAdTypes|Advanced#native-ad-sizes]].
+Here are a list of all the possible [NativeAd.AdTypes](#native-ad-sizes).
+
+## 2. Setup the native ad container
+
+First of all create HTML container on your page, add to there fields which you want to show (in this example,  bootstrap CSS is used)
+
+```html
+<div class="native-ad-container">
+    <img class="ad-icon" src="" width="48" height="48" />            
+    <div class="card" style="width: 100%;">                                
+        <img class="card-img-top ad-image" src="" />
+        <div class="card-block">                                        
+            <h4 class="card-title ad-app-name"></h4>
+            <p class="card-subtitle mb-2 text-muted">Price: <span class="ad-price"></span><span class="ad-currency"></span>, Age Rating: <span class="ad-age-rating"></p>
+            <p class="card-text ad-description"></p>
+            <a href="#" class="btn btn-primary click-btn">Download</a>
+        </div>                
+    </div>
+    <button class="btn close-btn">&times;</button>            
+</div>
+```
 
 ## 2. Load the native ad
 
-You can load a native ad given a placement tag and native ad type, like so:
+To load a native ad, go back to where you initialised the Tapdaq SDK, then add the following code into your application:
 
-```C#
-AdManager.LoadNativeAdvertForTag("ingame", TDNativeAdType2x1Medium);
-```
-
-If you would like to load the interstitial when the application starts, use the **TapdaqConfigLoaded** listener to guarantee the ad is loaded.
-
-```C#
-private void OnEnable() {
-	TDCallbacks.TapdaqConfigLoaded += OnTapdaqConfigLoaded;
-}
-
-private void OnDisable() {
-	TDCallbacks.TapdaqConfigLoaded -= OnTapdaqConfigLoaded;
-}
-
-private void OnTapdaqConfigLoaded(string message) {
-	AdManager.LoadNativeAdvertForTag("ingame", TDNativeAdType2x1Medium);
-}
+```javascript
+Tapdaq.init(options).then(function() {
+    Tapdaq
+        .createNativeAd(NativeAd.AdTypes.AdType2x1Medium)
+        .forTag("ingame")
+        .then(function(interstitialAd) {
+            interstitialAd.load();
+        });
+});
 ```
 
 ## 3. Fetch the native ad
