@@ -72,13 +72,12 @@ Export your application to iOS and Android, then run your application to test th
 
 | Ad.AdBannerSizes Size   | Google AdMob  | Facebook Audience Network | InMobi |
 | ------------------------|:-------------:| :------------------------:| :-----:|
-| TDMBannerStandard       | 320x50        | 320x50                    | 320x50 |
-| TDMBannerLarge          | 320x100       | 320x90                    |    N/A |
-| TDMBannerMedium         | 300x250       | 300x250                   | 300x250|
-| TDMBannerFull           | 468x60        |    N/A                    |    N/A |
-| TDMBannerLeaderboard    | 728x90        |    N/A                    |    N/A |
-| TDMBannerSmartPortrait  | various       |    N/A                    |    N/A |
-| TDMBannerSmartLandscape | various       |    N/A                    |    N/A |
+| STANDARD                | 320x50        | 320x50                    | 320x50 |
+| LARGE                   | 320x100       | 320x90                    |    N/A |
+| MEDIUM_RECT             | 300x250       | 300x250                   | 300x250|
+| FULL                    | 468x60        |    N/A                    |    N/A |
+| LEADERBOARD             | 728x90        |    N/A                    |    N/A |
+| SMART                   | various       |    N/A                    |    N/A |
 
 ## Need help?
 
