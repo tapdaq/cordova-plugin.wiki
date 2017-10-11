@@ -8,7 +8,6 @@
 - [4. Fetch the native ad](#4-fetch-the-native-ad)
 - [5. Display the native ad](#5-display-the-native-ad)
 - [6. Sending the impression and click](#6-sending-the-impression-and-click)
-- [7. Native ad sizes](#7-native-ad-sizes)
 
 Native ads are flexible ad units which come in a variety of dimensions.
 
@@ -43,23 +42,23 @@ Here are a list of all the possible [NativeAd.AdTypes](#native-ad-sizes).
 
 ## 2. Setup the native ad container
 
-First of all create HTML container on your page, add to there fields which you want to show (in this example,  bootstrap CSS is used)
+First of all create HTML container on your page like so:
 
 ```html
 <div class="native-ad-container">
-    <img class="ad-icon" src="" width="48" height="48" />            
-    <div class="card" style="width: 100%;">                                
-        <img class="card-img-top ad-image" src="" />
-        <div class="card-block">                                        
-            <h4 class="card-title ad-app-name"></h4>
-            <p class="card-subtitle mb-2 text-muted">Price: <span class="ad-price"></span><span class="ad-currency"></span>, Age Rating: <span class="ad-age-rating"></p>
-            <p class="card-text ad-description"></p>
-            <a href="#" class="btn btn-primary click-btn">Download</a>
+    <img class="tapdaq-ad-icon" src="" />            
+    <div>                                
+        <img class="tapdaq-ad-image" src="" />
+        <div>                                        
+            <h4 class="tapdaq-ad-app-name"></h4>
+            <p class="tapdaq-ad-description"></p>
+            <a href="#" class="click-btn">Download</a>
         </div>                
     </div>
-    <button class="btn close-btn">&times;</button>            
 </div>
 ```
+
+The CSS classes prepended with **tapdaq-** are important, they are used to load the native ad into the container. For a complete list of the native ad properties and CSS class names, [click here](#native-ad-css-classes). 
 
 ## 2. Load the native ad
 
@@ -153,35 +152,52 @@ AdManager.SendNativeClick(nativeAd);
 
 Export your application to iOS and Android, then run your application to test the ad displays correctly.
 
-## 6. Native ad sizes
+## Native ad sizes
 
-When you are creating your UI for your native ad you may use the following extension method to get the size as a Vector2.
+| NativeAd.AdTypes | Width | Height |
+| -----------------|:-----:|:------:|
+| AdType1x1Large   | 750   | 750    |
+| AdType1x1Medium  | 375   | 375    |
+| AdType1x1Small   | 150   | 150    |
+| AdType1x2Large   | 900   | 1800   |
+| AdType1x2Medium  | 450   | 900    |
+| AdType1x2Small   | 180   | 360    |
+| AdType2x1Large   | 1800  | 900    |
+| AdType2x1Medium  | 900   | 450    |
+| AdType2x1Small   | 360   | 180    |
+| AdType2x3Large   | 960   | 1440   |
+| AdType2x3Medium  | 480   | 720    |
+| AdType2x3Small   | 192   | 288    |
+| AdType3x2Large   | 1440  | 960    |
+| AdType3x2Medium  | 720   | 480    |
+| AdType3x2Small   | 288   | 192    |
+| AdType1x5Large   | 360   | 1800   |
+| AdType1x5Medium  | 180   | 900    |
+| AdType1x5Small   | 72    | 360    |
+| AdType5x1Large   | 1800  | 360    |
+| AdType5x1Medium  | 900   | 180    |
+| AdType5x1Small   | 360   | 72     |
 
-`.ToVector2 ()`
+## Native ad CSS classes
 
-| TDNativeAdType           | Width | Height |
-| -------------------------|:-----:|:------:|
-| TDNativeAdType1x1Large   | 750   | 750    |
-| TDNativeAdType1x1Medium  | 375   | 375    |
-| TDNativeAdType1x1Small   | 150   | 150    |
-| TDNativeAdType1x2Large   | 900   | 1800   |
-| TDNativeAdType1x2Medium  | 450   | 900    |
-| TDNativeAdType1x2Small   | 180   | 360    |
-| TDNativeAdType2x1Large   | 1800  | 900    |
-| TDNativeAdType2x1Medium  | 900   | 450    |
-| TDNativeAdType2x1Small   | 360   | 180    |
-| TDNativeAdType2x3Large   | 960   | 1440   |
-| TDNativeAdType2x3Medium  | 480   | 720    |
-| TDNativeAdType2x3Small   | 192   | 288    |
-| TDNativeAdType3x2Large   | 1440  | 960    |
-| TDNativeAdType3x2Medium  | 720   | 480    |
-| TDNativeAdType3x2Small   | 288   | 192    |
-| TDNativeAdType1x5Large   | 360   | 1800   |
-| TDNativeAdType1x5Medium  | 180   | 900    |
-| TDNativeAdType1x5Small   | 72    | 360    |
-| TDNativeAdType5x1Large   | 1800  | 360    |
-| TDNativeAdType5x1Medium  | 900   | 180    |
-| TDNativeAdType5x1Small   | 360   | 72     |
+```javascript
+var classNames = {
+    appName:       "tapdaq-ad-app-name",
+    ageRating:     "tapdaq-ad-age-rating",
+    appSize:       "tapdaq-ad-app-size",
+    appVersion:    "tapdaq-ad-app-version",
+    averageReview: "tapdaq-ad-average-review",
+    category:      "tapdaq-ad-category",
+    currency:      "tapdaq-ad-currency",
+    description:   "tapdaq-ad-description",
+    developerName: "tapdaq-ad-developer-name",
+    price:         "tapdaq-ad-price",
+    title:         "tapdaq-ad-title",
+    totalReviews:  "tapdaq-ad-total-reviews",
+    iconUrl:       "tapdaq-ad-icon",
+    imageUrl:      "tapdaq-ad-image"
+};
+```
 
 ## Need help?
 
