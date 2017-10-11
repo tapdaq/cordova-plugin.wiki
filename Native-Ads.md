@@ -59,7 +59,7 @@ First of all create HTML container on your page like so:
 
 The CSS classes prepended with **tapdaq-** are important, they are used to load the native ad into the container. For a complete list of the native ad properties and CSS class names, [click here](#native-ad-css-classes). 
 
-## 2. Load the native ad
+## 3. Load the native ad
 
 To load a native ad, go back to where you initialised the Tapdaq SDK, then add the following code into your application:
 
@@ -78,7 +78,7 @@ Tapdaq.init(options).then(function() {
 });
 ```
 
-## 3. Display the native ad
+## 4. Display the native ad
 
 To display the interstitial we recommend using the **didLoad()** listener. To do this, create a callback method and subscribe it to the didLoad() listener before loading the ad.
 
