@@ -104,6 +104,12 @@ Tapdaq.init(options).then(function() {
 });
 ```
 
+If you wish to hide the native ad once it is shown, you can like so:
+
+```javascript
+nativeAd.hide();
+```
+
 ## 5. Sending the impression and click
 
 The benefit of using native adverts is you have full control over the UI, but you must explicitly tell Tapdaq when an impression and click occurs.
