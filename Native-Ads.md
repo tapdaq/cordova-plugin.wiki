@@ -6,7 +6,6 @@
 - [2. Setup the native ad container](#2-setup-the-native-ad-container)
 - [3. Load the native ad](#3-load-the-native-ad)
 - [4. Display the native ad](#4-display-the-native-ad)
-- [5. Sending the impression and click](#5-sending-the-impression-and-click)
 
 Native ads are flexible ad units which come in a variety of dimensions.
 
@@ -110,32 +109,6 @@ If you wish to hide the native ad once it is shown, you can like so:
 nativeAd.hide();
 ```
 
-## 5. Sending the impression and click
-
-The benefit of using native adverts is you have full control over the UI, but you must explicitly tell Tapdaq when an impression and click occurs.
-
-*If these methods below are not implemented, you will not see impressions and clicks in your app's performance page.*
-
-### Impression
-
-An impression should be registered each time the advert is presented to the user.
-
-To trigger an impression, use the following:
-
-```C#
-AdManager.SendNativeImpression(nativeAd);
-```
-
-### Click
-
-A click will not only just register, but also direct the user to where the user should go after clicking the advert, this can be to the App Store, a deeplink, or a custom URL.
-
-To trigger a click, use the following:
-
-```C#
-AdManager.SendNativeClick(nativeAd);
-```
-
 Export your application to iOS and Android, then run your application to test the ad displays correctly.
 
 ## Native ad sizes
@@ -198,4 +171,4 @@ Now that you have successfully integrated a native ad into your app, what would 
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
 - [[View the full list of callbacks|Advanced#callbacks]]
-- [[Test your setup in the mediation debugger|Mediation Debugger]]
+- [[Test your setup in the debugger|Debugger]]
