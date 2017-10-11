@@ -15,6 +15,7 @@ Please make sure that the refresh interval in the ad network dashboard is disabl
 
 To load an video, go back to where you initialised the Tapdaq SDK, then add the following code into your application:
 
+```javascript
 Tapdaq.init(options).then(function() {
     Tapdaq
         .createAd(Ad.AdTypes.BANNER)
@@ -23,6 +24,7 @@ Tapdaq.init(options).then(function() {
             bannerAd.load();
         });
 });
+```
 
 The banner needs to be loaded for a specific size. You can see a full list of [[Ad.AdBannerSizes here|Banner#banner-sizes]].
 
