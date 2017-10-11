@@ -5,9 +5,8 @@
 - [1. Register a placement tag](#1-register-a-placement-tag)
 - [2. Setup the native ad container](#2-setup-the-native-ad-container)
 - [3. Load the native ad](#3-load-the-native-ad)
-- [4. Fetch the native ad](#4-fetch-the-native-ad)
-- [5. Display the native ad](#5-display-the-native-ad)
-- [6. Sending the impression and click](#6-sending-the-impression-and-click)
+- [4. Display the native ad](#4-display-the-native-ad)
+- [5. Sending the impression and click](#5-sending-the-impression-and-click)
 
 Native ads are flexible ad units which come in a variety of dimensions.
 
@@ -65,63 +64,44 @@ The CSS classes prepended with **tapdaq-** are important, they are used to load 
 To load a native ad, go back to where you initialised the Tapdaq SDK, then add the following code into your application:
 
 ```javascript
+var adContainer = document.querySelector(".native-ad-container");
+var clickBtn = document.querySelector(".native-ad-container .click-btn");
+var nativeAd;
+
 Tapdaq.init(options).then(function() {
-    Tapdaq
+    nativeAd = Tapdaq
         .createNativeAd(NativeAd.AdTypes.AdType2x1Medium)
         .forTag("ingame")
-        .then(function(interstitialAd) {
-            interstitialAd.load();
-        });
+        .withContainer(adContainer, clickBtn);
+		
+    nativeAd.load();
 });
 ```
 
-## 3. Fetch the native ad
+## 3. Display the native ad
 
-After the native ad has been loaded, you need to create a NativeAd object which will later be used to send impressions, clicks, and display the native ad.
+To display the interstitial we recommend using the **didLoad()** listener. To do this, create a callback method and subscribe it to the didLoad() listener before loading the ad.
 
-```C#
-private TDNativeAd myNativeAd;
+```javascript
+var nativeAd;
 
-private void OnEnable() {
-	TDCallbacks.AdAvailable += OnAdAvailable;
-}
+var nativeAdLoaded = function(event) {
+    if (event.target.getType() === NativeAd.AdTypes.AdType2x1Medium &&
+            event.target.getTag() === "ingame") {
+        nativeAd.show();
+    }
+};
 
-private void OnDisable() {
-	TDCallbacks.AdAvailable -= OnAdAvailable;
-}
+Tapdaq.init(options).then(function() {
+    nativeAd = Tapdaq
+        .createNativeAd(NativeAd.AdTypes.AdType2x1Medium)
+        .forTag("ingame")
+        .withContainer(adContainer, clickBtn);
+	
+	nativeAd.on(NativeAd.events.didLoad, nativeAdLoaded);
 
-private void OnAdAvailable(TDAdEvent e) {
-	if (e.adType == "NATIVE_AD" && e.tag == "ingame") {
-		myNativeAd = AdManager.GetNativeAd(TDNativeAdType.TDNativeAdType2x1Medium, "ingame");
-	}
-}
-```
-
-## 4. Display the native ad
-
-Create a method that takes a TDNativeAd, TDNativeAdType, and Image as parameters, and then pass this Method as a delegate to the LoadTexture method on a Native Ad object, as seen below.
-
-```C#
-private void DisplayNativeAd(TDNativeAd myNativeAd, Image image, TDNativeAdType nativeAdType) {
-	var texture = myNativeAd.texture;
-	if (texture == null) {
-		Debug.LogError ("Texture not loaded");
-		return;
-	}
-
-	var sprite = Sprite.Create (texture, new Rect (0, 0, texture.width, texture.height), Vector2.one * 0.5f);
-	if (sprite != null) {
-		image.rectTransform.sizeDelta = nativeAdType.ToVector2 ();
-		image.sprite = sprite;
-		image.gameObject.SetActive (true);
-	}
-}
-
-public void ShowNativeAd() {
-	myNativeAd.LoadTexture((TDNativeAd obj) => {
-		DisplayNativeAd(obj, imageGameObject, TDNativeAdType.TDNativeAdType2x1Medium);
-	});
-}
+    nativeAd.load();
+});
 ```
 
 ## 5. Sending the impression and click
