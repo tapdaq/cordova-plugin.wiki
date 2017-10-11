@@ -68,8 +68,8 @@ Tapdaq.init(options).then(function() {
         .createAd(Ad.AdTypes.VIDEO)
         .forTag("pause")
         .then(function(videoAd) {
-          videoAd.on(Ad.events.didLoad, videoLoaded);
-          videoAd.load();
+            videoAd.on(Ad.events.didLoad, videoLoaded);
+            videoAd.load();
         });
 });
 ```
@@ -107,8 +107,8 @@ Tapdaq.init(options).then(function() {
         .createAd(Ad.AdTypes.VIDEO)
         .forTag("pause")
         .then(function(videoAd) {
-		videoAd.on(Ad.events.didClose, videoClosed);
-		...
+            videoAd.on(Ad.events.didClose, videoClosed);
+            ...
         });
 });
 ```
