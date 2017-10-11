@@ -6,5 +6,5 @@
 - [[Native Ads]]
 - [[More Apps]]
 - [[Offerwall]]
-- [[Mediation Debugger]]
+- [[Debugger]]
 - [[Advanced]]
