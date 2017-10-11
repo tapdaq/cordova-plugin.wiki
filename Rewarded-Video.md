@@ -156,4 +156,4 @@ Now that you have successfully integrated a rewarded video into your app, what w
 - [[Integrate a video ad|Video]]
 - [[Integrate a native ad|Native Ads]]
 - [[View the full list of callbacks|Advanced#callbacks]]
-- [[Test your setup in the mediation debugger|Mediation Debugger]]
+- [[Test your setup in the debugger|Debugger]]
