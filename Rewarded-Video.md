@@ -59,8 +59,8 @@ Next, you need to display the rewarded ad to the user when they tap a button. Le
 ```javascript
 var tappedReward = function(event) {
 	if (Tapdaq.isReady(Ad.AdTypes.REWARDED_VIDEO, "game_over")) {
-    Tapdaq.showAd(Ad.AdTypes.REWARDED_VIDEO, "game_over");
-}
+		Tapdaq.showAd(Ad.AdTypes.REWARDED_VIDEO, "game_over");
+	}
 };
 ```
 
@@ -105,8 +105,8 @@ Tapdaq.init(options).then(function() {
         .createAd(Ad.AdTypes.REWARDED_VIDEO)
         .forTag("game_over")
         .then(function(rewardedAd) {
-            rewardedAd.on(Ad.events.didVerify, rewardUser);
-            ...
+			rewardedAd.on(Ad.events.didVerify, rewardUser);
+			...
         });
 });
 ```
@@ -137,8 +137,8 @@ Tapdaq.init(options).then(function() {
         .createAd(Ad.AdTypes.REWARDED_VIDEO)
         .forTag("pause")
         .then(function(rewardedVideoAd) {
-		    rewardedVideoAd.on(Ad.events.didClose, rewardedVideoClosed);
-		    ...
+			rewardedVideoAd.on(Ad.events.didClose, rewardedVideoClosed);
+			...
         });
 });
 ```
