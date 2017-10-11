@@ -101,13 +101,13 @@ var rewardUser = function(event) {
 };
 
 Tapdaq.init(options).then(function() {
-    Tapdaq
-        .createAd(Ad.AdTypes.REWARDED_VIDEO)
-        .forTag("game_over")
-        .then(function(rewardedAd) {
+	Tapdaq
+		.createAd(Ad.AdTypes.REWARDED_VIDEO)
+		.forTag("game_over")
+		.then(function(rewardedAd) {
 			rewardedAd.on(Ad.events.didVerify, rewardUser);
 			...
-        });
+		});
 });
 ```
 
