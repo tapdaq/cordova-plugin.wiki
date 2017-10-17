@@ -119,7 +119,18 @@ If you wish to load another rewarded video after you have shown one, implement *
 
 ### A. Auto Reload all Ads
 
-Unsupported
+To auto reload all ads using the same placement tag, go back to where you initialised the Tapdaq SDK, and add the following property, like so:
+
+```javascript
+var options = {
+    ios: {
+        appId: "YOUR_IOS_APP_ID",
+        clientKey: "YOUR_IOS_CLIENT_KEY"
+    },
+    ...
+    autoReload: true
+};
+```
 
 ### B. Implement Listener
 
