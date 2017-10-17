@@ -4,7 +4,5 @@
 - [[Video]]
 - [[Rewarded Video]]
 - [[Native Ads]]
-- [[More Apps]]
-- [[Offerwall]]
 - [[Debugger]]
 - [[Advanced]]
