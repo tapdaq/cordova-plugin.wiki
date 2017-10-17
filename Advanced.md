@@ -5,6 +5,7 @@
 - [General callbacks](#general-callbacks)
 - [Advert callbacks](#advert-callbacks)
 - [Rewarded video callbacks](#rewarded-video-callbacks)
+- [Custom event callbacks](#custom-event-callbacks)
 
 ## General callbacks
 
