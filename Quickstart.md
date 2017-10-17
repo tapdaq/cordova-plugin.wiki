@@ -113,7 +113,6 @@ To display an advert, please click on one of the following guides.
 - [[Video]]
 - [[Rewarded Video]]
 - [[Native Ads]]
-- [[Offerwall]]
 
 You can test that each ad network has been integrated correctly by visiting the [[Debugger]] page.
 
