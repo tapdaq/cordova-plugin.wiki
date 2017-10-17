@@ -90,7 +90,18 @@ If you wish to load another interstitial after you have shown one, implement *on
 
 ### A. Auto Reload all Ads
 
-Unsupported
+To auto reload all ads using the same placement tag, go back to where you initialised the Tapdaq SDK, and add the following property, like so:
+
+```javascript
+var options = {
+    ios: {
+        appId: "YOUR_IOS_APP_ID",
+        clientKey: "YOUR_IOS_CLIENT_KEY"
+    },
+    ...
+    autoReload: true
+};
+```
 
 ### B. Implement Listener
 Add a listener for **didClose()**, then call load within the callback method like so:
