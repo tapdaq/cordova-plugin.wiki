@@ -140,8 +140,6 @@ Tapdaq.on(Ad.events.didVerify, function(e) {
 });
 ```
 
-The debug log would print out _The user earned 3 Lives_ for example.
-
 ## Custom Event Callbacks
 For all other events, **CustomEvent** will be called with a specialised data set for that event.
 
