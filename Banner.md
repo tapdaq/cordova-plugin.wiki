@@ -72,7 +72,7 @@ Export your application to iOS and Android, then run your application to test th
 
 ## 4. Banner sizes
 
-| Ad.AdBannerSizes Size   | Google AdMob  | Facebook Audience Network | InMobi |
+| Ad.AdBannerSizes        | Google AdMob  | Facebook Audience Network | InMobi |
 | ------------------------|:-------------:| :------------------------:| :-----:|
 | STANDARD                | 320x50        | 320x50                    | 320x50 |
 | LARGE                   | 320x100       | 320x90                    |    N/A |
@@ -93,5 +93,5 @@ Now that you have successfully integrated a banner into your app, what would you
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
 - [[Integrate a native ad|Native Ads]]
-- [[View the full list of callbacks|Advanced#callbacks]]
+- [[View the full list of callbacks|Advanced#advert-callbacks]]
 - [[Test your setup in the debugger|Debugger]]
