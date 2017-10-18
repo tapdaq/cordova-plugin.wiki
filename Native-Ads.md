@@ -170,5 +170,5 @@ Now that you have successfully integrated a native ad into your app, what would 
 - [[Integrate an banner ad|Banner]]
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
-- [[View the full list of callbacks|Advanced#callbacks]]
+- [[View the full list of callbacks|Advanced#advert-callbacks]]
 - [[Test your setup in the debugger|Debugger]]
