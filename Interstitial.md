@@ -136,5 +136,5 @@ Now that you have successfully integrated an interstitial into your app, what wo
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
 - [[Integrate a native ad|Native Ads]]
-- [[View the full list of callbacks|Advanced#callbacks]]
+- [[View the full list of callbacks|Advanced#advert-callbacks]]
 - [[Test your setup in the debugger|Debugger]]
