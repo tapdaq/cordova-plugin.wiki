@@ -97,7 +97,7 @@ Once the user has watched a video, the player should be rewarded. Use the **didV
 
 ```javascript
 var rewardUser = function(event) {
-    console.log("I got " + videoReward.RewardAmount + " of " + videoReward.RewardName + "   tag=" + videoReward.Tag + " IsRewardValid " + videoReward.RewardValid + " CustomJson: " + videoReward.RewardJson);
+    // Reward the user here
 };
 
 Tapdaq.init(options).then(function() {
@@ -166,5 +166,5 @@ Now that you have successfully integrated a rewarded video into your app, what w
 - [[Integrate an banner ad|Banner]]
 - [[Integrate a video ad|Video]]
 - [[Integrate a native ad|Native Ads]]
-- [[View the full list of callbacks|Advanced#callbacks]]
+- [[View the full list of callbacks|Advanced#advert-callbacks]]
 - [[Test your setup in the debugger|Debugger]]
