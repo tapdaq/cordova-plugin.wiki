@@ -97,7 +97,8 @@ Once the user has watched a video, the player should be rewarded. Use the **didV
 
 ```javascript
 var rewardUser = function(event) {
-    // Reward the user here
+    console.log("The user received " + event.data.rewardAmount + 
+                " worth of " + event.data.rewardName);
 };
 
 Tapdaq.init(options).then(function() {
