@@ -85,7 +85,8 @@ To display the native ad we recommend using the **didLoad()** listener. To do th
 var nativeAd;
 
 var nativeAdLoaded = function(event) {
-    if (event.target.getType() === NativeAd.AdTypes.AdType2x1Medium &&
+    if (event.target.getType() === Ad.AdTypes.NATIVE_AD && 
+            event.target.getNativeType() === NativeAd.AdTypes.AdType2x1Medium &&
             event.target.getTag() === "ingame") {
         nativeAd.show();
     }
