@@ -13,59 +13,75 @@ Please make sure that the refresh interval in the ad network dashboard is disabl
 
 ## 1. Load the banner
 
-To load an video, go back to where you initialised the Tapdaq SDK, then add the following code into your application:
+To load an banner, add the following to your application:
 
 ```javascript
-Tapdaq.init(options).then(function() {
-    Tapdaq
-        .createAd(Ad.AdTypes.BANNER)
-        .forSize(Ad.AdBannerSizes.SMART)
-        .then(function(bannerAd) {
-            bannerAd.load();
-        });
-});
+const loadOpts = {
+    didLoad: function(response) {
+        // banner ad loaded
+    },
+    didFailToLoad: function(error, response) {
+        // banner ad failed to load
+    }
+};
+
+Tapdaq.loadBanner("my_banner_tag", "standard", loadOpts);
 ```
 
-The banner needs to be loaded for a specific size. You can see a full list of [[Ad.AdBannerSizes here|Banner#banner-sizes]].
+The banner needs to be loaded for a specific size. You can see a full list of [[Tapdaq.BannerSize here|Banner#banner-sizes]].
+
+Alternatively, you can load a banner giving a custom size, the SDK will attempt to load an ad that closely resembles the required dimensions.
+
+```javascript
+Tapdaq.loadBanner("my_banner_tag", { width: 300, height: 150 }, loadOpts);
+```
 
 ## 2. Display the banner
 
 To display the video we recommend using the didLoad() listener. To do this, create a callback method and subscribe it to the didLoad() listener before loading the ad.
 
-Banners can be placed at the top or bottom of the screen, use the Ad.AdBannerPositions parameter to set this.
+Banners can be placed at the top or bottom of the screen, use the Tapdaq.BannerPosition parameter to set this.
 
 ```javascript
-var bannerLoaded = function(event) {
-    if (event.target.getType() === Ad.AdTypes.BANNER) {
-        Tapdaq.showAd(Ad.AdTypes.BANNER, Ad.AdBannerPositions.BOTTOM);
+const loadOpts = {
+    didLoad: function(response) {
+        Tapdaq.showBanner("my_banner_tag", Tapdaq.BannerSize.Standard);
     }
 };
+```
 
-Tapdaq.init(options).then(function() {
-    Tapdaq
-        .createAd(Ad.AdTypes.BANNER)
-        .forSize(Ad.AdBannerSizes.SMART)
-        .then(function(bannerAd) {
-            bannerAd.on(Ad.events.didLoad, bannerLoaded);
-            bannerAd.load();
-        });
-});
+Alternatively, you can provide a custom position on the screen to display the banner, like so:
+
+```javascript
+const loadOpts = {
+    didLoad: function(response) {
+        Tapdaq.showBanner("my_banner_tag", { x: 100, y: 500 });
+    }
+};
 ```
 
 It is also possible to check the banner is loaded before displaying it to the user, as shown below:
 
 ```javascript
-if (Tapdaq.isReady(Ad.AdTypes.BANNER, Ad.AdBannerSizes.SMART)) {
-    Tapdaq.showAd(Ad.AdTypes.BANNER, Ad.AdBannerPositions.BOTTOM);
-}
+Tapdaq.isBannerReady(function(isReady) {
+    if (isReady) {
+        Tapdaq.showBanner("my_banner_tag", Tapdaq.BannerPosition.Top);
+    }
+});
 ```
 
 ## 3. Hide the banner
 
-To hide the banner from the screen at any time, use the following statement:
+To temporarily hide a banner from the screen at any time, use the following code:
 
 ```javascript
-Tapdaq.hideBanner(Ad.AdBannerPositions.BOTTOM);
+Tapdaq.hideBanner("my_banner_tag");
+```
+
+You can also destroy the banner, which will like so: 
+
+```javascript 
+Tapdaq.destroyBanner("my_banner_tag");
 ```
 
 Export your application to iOS and Android, then run your application to test the ad displays correctly.
@@ -74,12 +90,12 @@ Export your application to iOS and Android, then run your application to test th
 
 | Ad.AdBannerSizes        | Google AdMob  | Facebook Audience Network | InMobi |
 | ------------------------|:-------------:| :------------------------:| :-----:|
-| STANDARD                | 320x50        | 320x50                    | 320x50 |
-| LARGE                   | 320x100       | 320x90                    |    N/A |
-| MEDIUM_RECT             | 300x250       | 300x250                   | 300x250|
-| FULL                    | 468x60        |    N/A                    |    N/A |
-| LEADERBOARD             | 728x90        |    N/A                    |    N/A |
-| SMART                   | various       |    N/A                    |    N/A |
+| standard                | 320x50        | 320x50                    | 320x50 |
+| large                   | 320x100       | 320x90                    |    N/A |
+| medium                  | 300x250       | 300x250                   | 300x250|
+| full                    | 468x60        |    N/A                    |    N/A |
+| leaderboard             | 728x90        |    N/A                    |    N/A |
+| smart                   | various       |    N/A                    |    N/A |
 
 ## Need help?
 

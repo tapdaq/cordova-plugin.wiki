@@ -1,14 +1,43 @@
 # Installation of the Cordova SDK
 
+<!-- <skip> -->
 #### Contents
 
 - [1. Installation](#1-installation)
-- [2. Authenticate with Tapdaq](#2-authenticate-with-tapdaq)
-- [3. Display an advert](#3-display-an-advert)
-- [4. iOS specific steps](#4-ios-specific-steps)
-- [5. Android specific steps](#5-android-specific-steps)
+- [2. App Settings](#2-app-settings)
+- [3. Initialise Tapdaq](#3-initialise-tapdaq)
+- [4. Update GDPR consent](#4-update-gdpr-consent)
+- [5. Display an advert](#6-display-an-advert)
+- [6. iOS specific steps](#7-ios-specific-steps)
+- [7. Android specific steps](#8-android-specific-steps)
+<!-- </skip> -->
 
-This SDK supports Apache Cordova versions no older than **7.0**. iOS minimum version support is **8.0** and Android minimum version support is **API level 11**.
+We recommend the latest Cordova, this plugin supports **9.0.0** and above.
+- Cordova CLI: **9.0.0**
+- Cordova iOS: **5.1.1**
+- Cordova Android: **8.0.0**
+
+For iOS to integrate the latest Tapdaq SDK please make sure Deployment Target is **8.0** and **Xcode 11.0 or above** is used. In order to build an app using older Xcode versions bitcode must be disabled.
+
+For Android the minimum version support is **API level 14**.
+
+The following networks have higher minimum requirements:
+
+|**Network**|**Android API Level**|**Xcode** |**iOS Deployment Target**|
+|-----------|---------------------|----------|-------------------------|
+|AdColony   |14                   |Xcode 11.0|Deployment Target: 8.0   |
+|AdMob      |14                   |Xcode 10.0|Deployment Target: 8.0   |
+|AppLovin   |16                   |Xcode 8.0 |Deployment Target: 9.0   |
+|Chartboost |15                   |Xcode 8.0 |Deployment Target: 8.0   |
+|Facebook AN|14                   |Xcode 8.0 |Deployment Target: 9.0   |
+|InMobi     |15                   |Xcode 11.0|Deployment Target: 9.0   |
+|Maio       |16                   |Xcode 8.0 |Deployment Target: 8.0   |
+|Tapjoy     |14                   |Xcode 9.3 |Deployment Target: 8.0   |
+|TikTok     |N/A                  |Xcode 10.0|Deployment Target: 8.0   |
+|UnityAds   |14                   |Xcode 8.0 |Deployment Target: 9.0   |
+|Vungle     |14                   |Xcode 11.0|Deployment Target: 8.0   |
+|YouAppi    |16                   |Xcode 10.2|Deployment Target: 9.0   |
+|ZPlay      |16                   |Xcode 8.0 |Deployment Target: 8.0   |
 
 <!--- {template:cordova-download} -->
 
@@ -70,9 +99,9 @@ var app: {
     onDeviceReady: function() {
         this.receivedEvent('deviceready');
         
-        var Tapdaq = cordova.require("cordova-plugin-tapdaq.Tapdaq");
+        const Tapdaq = cordova.require("cordova-plugin-tapdaq.Tapdaq");
 
-        var options = {
+        const config = {
             ios: {
                 appId: "YOUR_IOS_APP_ID",
                 clientKey: "YOUR_IOS_CLIENT_KEY"
@@ -83,9 +112,16 @@ var app: {
             }
         };
         
-        Tapdaq.init(options).then(function() {
-            // Tapdaq SDK has initialised
-        });
+        const opts = {
+            didInitialise: function() {
+                // Tapdaq has initialised
+            },
+            didFailToInitialise: function(error) {
+                // Tapdaq failed to initialised
+            }
+        };
+
+        Tapdaq.init(config, opts);
     }
 };
 ```
@@ -108,11 +144,10 @@ cordova run android
 
 To display an advert, please click on one of the following guides.
 
-- [[Interstitial]]
-- [[Banner]]
-- [[Video]]
+- [[Static Interstitial]]
+- [[Video Interstitial]]
 - [[Rewarded Video]]
-- [[Native Ads]]
+- [[Banner]]
 
 You can test that each ad network has been integrated correctly by visiting the [[Debugger]] page.
 
@@ -143,146 +178,6 @@ When including AdColony to your project, you must set the following three entrie
 **NSPhotoLibraryUsageDescription**: Set the type to **String** and set the value to the following **Taking selfies**.
 
 **NSMotionUsageDescription**: Set the type to **String** and set the value to the following **Interactive ad controls**.
-
-## 6. Android Specific Steps
-
-### A. Android Manifest
-
-If you have any merge issues with your AndroidManifest.xml file, these are the items that Tapdaq requires.
-
-```groovy
-<manifest>
-  ...
-    <application>
-    ...
-      <!-- Debug Views -->
-      <activity android:name="com.tapdaq.sdk.TMTestActivity" />
-      <activity android:name="com.tapdaq.sdk.TMTestNativeActivity" />
-
-      <!-- Cross Promotion -->
-      <activity android:name="com.tapdaq.sdk.TMInterstitialActivity" />
-      <activity android:name="com.tapdaq.sdk.TMInterstitialVideoActivity" />
-
-      <!-- More Apps -->
-      <activity android:name="com.tapdaq.sdk.TMMoreAppsActivity"/>
-
-      <!-- AdColony -->
-      <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
-        android:configChanges="keyboardHidden|orientation|screenSize"
-        android:hardwareAccelerated="true"/>
-
-      <activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
-        android:configChanges="keyboardHidden|orientation|screenSize"
-        android:hardwareAccelerated="true"/>
-
-      <!-- Applovin Adapter -->
-      <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
-      <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
-
-      <!-- Chartboost Adapter -->
-      <activity
-          android:name="com.chartboost.sdk.CBImpressionActivity"
-          android:configChanges="keyboardHidden|orientation|screenSize"
-          android:excludeFromRecents="true"
-          android:hardwareAccelerated="true"
-          android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
-
-      <!-- Facebook -->
-      <activity android:name="com.facebook.ads.InterstitialAdActivity" android:configChanges="keyboardHidden|orientation|screenSize" />
-
-      <!-- IronSource -->
-      <activity
-          android:name="com.ironsource.sdk.controller.ControllerActivity"
-          android:configChanges="orientation|screenSize"
-          android:hardwareAccelerated="true" />
-      <activity
-          android:name="com.ironsource.sdk.controller.InterstitialActivity"
-          android:configChanges="orientation|screenSize"
-          android:hardwareAccelerated="true"
-          android:theme="@android:style/Theme.Translucent" />
-      <activity
-          android:name="com.ironsource.sdk.controller.OpenUrlActivity"
-          android:configChanges="orientation|screenSize"
-          android:hardwareAccelerated="true"
-          android:theme="@android:style/Theme.Translucent" />
-
-      <!-- InMobi -->
-      <activity
-          android:name="com.inmobi.rendering.InMobiAdActivity"
-          android:configChanges="keyboardHidden|orientation|keyboard|smallestScreenSize|screenSize|screenLayout"
-          android:hardwareAccelerated="true"
-          android:resizeableActivity="false"
-          android:theme="@android:style/Theme.NoTitleBar"
-          tools:ignore="UnusedAttribute" />
-
-      <receiver
-          android:name="com.inmobi.commons.core.utilities.uid.ImIdShareBroadCastReceiver"
-          android:enabled="true"
-          android:exported="true"
-          tools:ignore="ExportedReceiver">
-          <intent-filter>
-              <action android:name="com.inmobi.share.id"/>
-          </intent-filter>
-      </receiver>
-
-      <!-- Tapjoy Adapter -->
-      <activity
-          android:name="com.tapjoy.TJAdUnitActivity"
-          android:configChanges="orientation|keyboardHidden|screenSize"
-          android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
-          android:hardwareAccelerated="true" />
-      <activity
-          android:name="com.tapjoy.mraid.view.ActionHandler"
-          android:configChanges="orientation|keyboardHidden|screenSize" />
-      <activity
-          android:name="com.tapjoy.mraid.view.Browser"
-          android:configChanges="orientation|keyboardHidden|screenSize" />
-
-      <activity
-          android:name="com.tapjoy.TJContentActivity"
-          android:configChanges="orientation|keyboardHidden|screenSize"
-          android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-
-      <!-- Unity Ads -->
-      <activity android:name="com.unity3d.ads.adunit.AdUnitActivity"/>
-      <activity android:name="com.unity3d.ads.adunit.AdUnitSoftwareActivity"/>
-
-      <activity android:name="com.vungle.publisher.VideoFullScreenAdActivity"
-        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
-
-      <activity android:name="com.vungle.publisher.MraidFullScreenAdActivity"
-        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-        android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
-
-      <activity android:name="com.vungle.publisher.FlexViewAdActivity"
-        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-        android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
-    </application>
-
-    <!-- Tapdaq Required -->
-    <uses-permission android:name="android.permission.INTERNET" />
-
-    <!-- Tapdaq Optional -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
-    <!-- Chartboost -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
-    <!-- Tapjoy -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-
-    <!-- IronSource -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-</manifest>
-```
 
 ## Need help?
 
