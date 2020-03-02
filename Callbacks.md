@@ -14,9 +14,22 @@
 Called immediately after the SDK is ready to begin loading adverts.
 
 ```javascript
-Tapdaq.on(Tapdaq.events.didInitialise, function(event) {
-   // Tapdaq config loaded
-});
+var opts = {
+   didInitialise: function() {
+   
+   }   
+};
+```
+
+**Failed to load config**
+Called when Tapdaq is not able to initialise.
+
+```javascript
+var opts = {
+   didFailToInitialise: function(error) {
+   
+   }
+};        
 ```
 
 ## Advert
