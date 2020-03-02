@@ -35,19 +35,6 @@ Tapdaq.loadVideo("my_video_tag", loadOpts);
 
 To display the video we recommend using the **didLoad** callback. Implement the following code inside your didLoad callback function:
 ```javascript
-const loadOpts = {
-    didLoad: function(response) {
-        Tapdaq.showVideo("my_video_tag");
-    },
-    didFailToLoad: function(error, response) {
-        // video failed to load
-    }
-};
-```
-
-It is also possible to check the video is loaded before displaying it to the user, as shown below:
-
-```javascript
 const showOpts = {
     willDisplay: function(response) {
     },
@@ -61,6 +48,19 @@ const showOpts = {
     }
 };
 
+const loadOpts = {
+    didLoad: function(response) {
+        Tapdaq.showVideo("my_video_tag");
+    },
+    didFailToLoad: function(error, response) {
+        // video failed to load
+    }
+};
+```
+
+It is also possible to check the video is loaded before displaying it to the user, as shown below:
+
+```javascript
 if (Tapdaq.isVideoReady("my_video_tag", function(ready) {
     if (ready) {
         Tapdaq.showVideo("my_video_tag", showOpts);
