@@ -4,12 +4,11 @@
 #### Contents
 
 - [1. Installation](#1-installation)
-- [2. App Settings](#2-app-settings)
-- [3. Initialise Tapdaq](#3-initialise-tapdaq)
-- [4. Update GDPR consent](#4-update-gdpr-consent)
-- [5. Display an advert](#6-display-an-advert)
-- [6. iOS specific steps](#7-ios-specific-steps)
-- [7. Android specific steps](#8-android-specific-steps)
+- [2. Initialise Tapdaq](#2-initialise-tapdaq)
+- [3. Update GDPR consent](#3-update-gdpr-consent)
+- [4. Display an advert](#4-display-an-advert)
+- [5. iOS specific steps](#5-ios-specific-steps)
+- [6. Android specific steps](#6-android-specific-steps)
 <!-- </skip> -->
 
 We recommend the latest Cordova, this plugin supports **9.0.0** and above.
@@ -79,17 +78,22 @@ To integrate an ad network adapter into your project, add any of the plugins bel
 ```bash
 cordova plugin add cordova-plugin-tapdaq-adcolony
 cordova plugin add cordova-plugin-tapdaq-admob
+cordova plugin add cordova-plugin-tapdaq-applovin
 cordova plugin add cordova-plugin-tapdaq-chartboost
 cordova plugin add cordova-plugin-tapdaq-fan
-cordova plugin add cordova-plugin-tapdaq-hyprmx
 cordova plugin add cordova-plugin-tapdaq-inmobi
 cordova plugin add cordova-plugin-tapdaq-ironsource
+cordova plugin add cordova-plugin-tapdaq-maio
+cordova plugin add cordova-plugin-tapdaq-mintegral
 cordova plugin add cordova-plugin-tapdaq-tapjoy
+cordova plugin add cordova-plugin-tapdaq-tiktok
 cordova plugin add cordova-plugin-tapdaq-unityads
 cordova plugin add cordova-plugin-tapdaq-vungle
+cordova plugin add cordova-plugin-tapdaq-youappi
+cordova plugin add cordova-plugin-tapdaq-zplay
 ```
 
-## 2. Authenticate with Tapdaq
+## 2. Initialise Tapdaq
 
 To add in your iOS and Android App ID and Client Key, simply add the following inside your **onDeviceReady()** method.
 
@@ -140,7 +144,18 @@ cordova build android
 cordova run android
 ```
 
-## 3. Display an advert
+## 3. Update GDPR consent
+Consent can be updated mid session as well as at initialisation, it can be set and unset.
+
+```javascript
+Tapdaq.setUserSubjectToGDPR(Tapdaq.Status.TRUE);
+Tapdaq.setConsent(Tapdaq.Status.TRUE);
+Tapdaq.setAgeRestrictedUser(Tapdaq.Status.FALSE);
+```
+
+> For Mintegral: for users outside the EU *UserSubjectToGDPR* must be set to FALSE to receive ads. For users inside the EU *UserSubjectToGDPR* must be TRUE with *ConsentGiven* also TRUE to receive ads.
+
+## 4. Display an advert
 
 To display an advert, please click on one of the following guides.
 
@@ -149,7 +164,7 @@ To display an advert, please click on one of the following guides.
 - [[Rewarded Video]]
 - [[Banner]]
 
-You can test that each ad network has been integrated correctly by visiting the [[Debugger]] page.
+You can test that each ad network has been integrated correctly by visiting the [[Debugging]] page.
 
 ## 5. iOS specific steps
 
@@ -163,21 +178,51 @@ App Transport Security (ATS), introduced in iOS 9, improves user security and pr
 
 #### B. AdMob specific steps
 
-When including AdMob to your project, you must set the following additional App Transport Security settings:
+You must also include you **AdMob app ID** in the app **config.xml**. This will then be automatically added to your info.plist when you build.
 
-**NSAllowsArbitraryLoadsForMedia**: Set the type to **Boolean** and set the value to **YES**
-
-**NSAllowsArbitraryLoadsInWebContent**: Set the type to **Boolean** and set the value to **YES**
+```xml
+<widget>
+    <platform name="ios">
+        <config-file target="*-Info.plist" parent="GADApplicationIdentifier">
+            <string>ca-app-pub-0000000000000000~0000000000</string>
+        </config-file>
+    </platform>
+</widget>
+```
 
 #### C. AdColony specific steps
 
 When including AdColony to your project, you must set the following three entries in order to submit your app to Apple:
 
-**NSCalendarsUsageDescription**: Set the type to **String** and set the value to the following **Adding events**.
+**NSCalendarsUsageDescription**: Set the type to **String** and set the value to the following **Some ad content may create a calendar event.**
 
-**NSPhotoLibraryUsageDescription**: Set the type to **String** and set the value to the following **Taking selfies**.
+**NSPhotoLibraryUsageDescription**: Set the type to **String** and set the value to the following **Some ad content may require access to the photo library.**
 
-**NSMotionUsageDescription**: Set the type to **String** and set the value to the following **Interactive ad controls**.
+**NSCameraUsageDescription**: Set the type to **String** and set the value to the following **Some ad content may access camera to take picture.**
+
+**NSMotionUsageDescription**: Set the type to **String** and set the value to the following **Some ad content may require access to accelerometer for interactive ad experience.**
+
+## 6. Android Specific Steps
+
+#### A. AdMob Specific steps
+
+You must also include you **AdMob app ID** in the app **config.xml**. This will then be automatically added to your AndroidManifest.xml when you build.
+
+```xml
+<widget>
+<platform name="android">
+    <config-file target="AndroidManifest.xml" parent="/manifest/application">
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-0000000000000000~0000000000"/>
+    </config-file>
+</platform>
+</widget>
+```
+
+#### B. Facebook Audience Network
+Videos ads on Facebook Audience Network require *hardware acceleration* to be enabled either on the application or activity level. See full details on the Facebook [website](https://developers.facebook.com/docs/audience-network/android/rewarded-video#application-level)
+
+For Android P (9.0) devices, in order to load ads a config must be added to the **AndroidManifest.xml**, see full details on the Facebook [website](https://developers.facebook.com/docs/audience-network/android-network-security-config)
+
 
 ## Need help?
 
