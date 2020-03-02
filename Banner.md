@@ -2,16 +2,19 @@
 
 #### Contents
 
-- [1. Load the banner](#1-load-the-banner)
-- [2. Display the banner](#2-load-the-interstitial)
-- [3. Hide the banner](#3-hide-the-banner)
-- [4. Banner sizes](#4-banner-sizes)
+- [1. Load the banner](#1-load)
+- [2. Display the banner](#2-Display)
+- [3. Hide the banner](#3-hide)
+- [4. Destroy](#4-destroy)
+- [Placement Tags](#placement-tags)
+- [Refreshing](#refreshing)
+- [Banner sizes](banner-sizes)
 
 Banners are small visual ads that appear inside your application covering a small portion of the screen. The ad is not closed by the user, but is instead dismissed programmatically.
 
 Please make sure that the refresh interval in the ad network dashboard is disabled, otherwise you may experience unexpected behaviour. 
 
-## 1. Load the banner
+## 1. Load
 
 To load an banner, add the following to your application:
 
@@ -36,7 +39,7 @@ Alternatively, you can load a banner giving a custom size, the SDK will attempt 
 Tapdaq.loadBanner("my_banner_tag", { width: 300, height: 150 }, loadOpts);
 ```
 
-## 2. Display the banner
+## 2. Display
 
 To display the video we recommend using the didLoad() listener. To do this, create a callback method and subscribe it to the didLoad() listener before loading the ad.
 
@@ -70,7 +73,7 @@ Tapdaq.isBannerReady(function(isReady) {
 });
 ```
 
-## 3. Hide the banner
+## 3. Hide
 
 To temporarily hide a banner from the screen at any time, use the following code:
 
@@ -78,6 +81,7 @@ To temporarily hide a banner from the screen at any time, use the following code
 Tapdaq.hideBanner("my_banner_tag");
 ```
 
+## 4. Destroy
 You can also destroy the banner, which will like so: 
 
 ```javascript 
@@ -86,7 +90,17 @@ Tapdaq.destroyBanner("my_banner_tag");
 
 Export your application to iOS and Android, then run your application to test the ad displays correctly.
 
-## 4. Banner sizes
+## Placement Tags
+Banners support placement tags, multiple banners can now be loaded & displayed at once - one per placement tag.
+All methods (Load, Show, Hide, Destroy) accept an optional placement tag, if none is provided then *default* will be used.
+
+## Refreshing
+Banners will refresh after they have been displayed for a set interval time (30seconds), when they are not visible or the app is closed, this timer is paused and will continue when the banner becomes visible.
+The callback *didRefresh* will be called when a banner has successfully refreshed, *didFailToRefresh* will be called if it fails - another refresh event will occur in the next interval.
+
+See the [Callbacks] page for details on implementing callbacks.
+
+## Banner sizes
 
 | Banner Size             | AppLovin      | Google AdMob  | Facebook Audience Network | InMobi |
 | ------------------------|:-------------:|:-------------:|:-------------------------:| :-----:|
