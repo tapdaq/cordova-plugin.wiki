@@ -106,6 +106,5 @@ Now that you have successfully integrated a rewarded video into your app, what w
 - [[Integrate an interstitial ad|Static Interstitial]]
 - [[Integrate an banner ad|Banner]]
 - [[Integrate a video ad|Video Interstitial]]
-- [[Integrate a native ad|Native Ads]]
-- [[View the full list of callbacks|Advanced#advert-callbacks]]
-- [[Test your setup in the debugger|Debugger]]
+- [[View the full list of callbacks|Callbacks]]
+- [[Test your setup in the debugger|Debugging]]
