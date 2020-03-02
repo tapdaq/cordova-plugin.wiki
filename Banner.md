@@ -25,7 +25,7 @@ const loadOpts = {
     }
 };
 
-Tapdaq.loadBanner("my_banner_tag", "standard", loadOpts);
+Tapdaq.loadBanner("my_banner_tag", Tapdaq.BannerSize.Standard, loadOpts);
 ```
 
 The banner needs to be loaded for a specific size. You can see a full list of [[Tapdaq.BannerSize here|Banner#banner-sizes]].
@@ -88,14 +88,14 @@ Export your application to iOS and Android, then run your application to test th
 
 ## 4. Banner sizes
 
-| Ad.AdBannerSizes        | Google AdMob  | Facebook Audience Network | InMobi |
-| ------------------------|:-------------:| :------------------------:| :-----:|
-| standard                | 320x50        | 320x50                    | 320x50 |
-| large                   | 320x100       | 320x90                    |    N/A |
-| medium                  | 300x250       | 300x250                   | 300x250|
-| full                    | 468x60        |    N/A                    |    N/A |
-| leaderboard             | 728x90        |    N/A                    |    N/A |
-| smart                   | various       |    N/A                    |    N/A |
+| Banner Size             | AppLovin      | Google AdMob  | Facebook Audience Network | InMobi |
+| ------------------------|:-------------:|:-------------:|:-------------------------:| :-----:|
+| Standard                | 320x50        | 320x50        | 320x50                    | 320x50 |
+| Large                   | 320x100       | N/A           | 320x90                    | N/A    |
+| Medium                  | 300x250       | 300x250       | 300x250                   | 300x250|
+| Full                    | 468x60        | N/A           | N/A                       | N/A    |
+| Leaderboard             | 728x90        | N/A           | N/A                       | N/A    |
+| Smart                   | various       | N/A           | N/A                       | N/A    |
 
 ## Need help?
 
@@ -108,6 +108,5 @@ Now that you have successfully integrated a banner into your app, what would you
 - [[Integrate an interstitial ad|Interstitial]]
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
-- [[Integrate a native ad|Native Ads]]
-- [[View the full list of callbacks|Advanced#advert-callbacks]]
+- [[View the full list of callbacks|Callbacks]]
 - [[Test your setup in the debugger|Debugger]]
