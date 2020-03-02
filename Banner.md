@@ -2,9 +2,9 @@
 
 #### Contents
 
-- [1. Load the banner](#1-load)
-- [2. Display the banner](#2-Display)
-- [3. Hide the banner](#3-hide)
+- [1. Load](#1-load)
+- [2. Display](#2-Display)
+- [3. Hide](#3-hide)
 - [4. Destroy](#4-destroy)
 - [Placement Tags](#placement-tags)
 - [Refreshing](#refreshing)
