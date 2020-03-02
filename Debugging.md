@@ -1,4 +1,4 @@
-# Debugger
+# Debugging
 
 #### Contents
 
@@ -14,7 +14,7 @@ Please note, for the debugger to work you will also need to have input the corre
 To display the debugger, add the following:
 
 ```javascript
-Tapdaq.showDebugPanel();
+Tapdaq.launchDebugger();
 ```
 
 Export your build and run your application, you should have a popup appear with a list of networks to test.
@@ -85,5 +85,4 @@ Now that you have successfully tested the ad networks that you wish to mediate, 
 - [[Integrate an banner ad|Banner]]
 - [[Integrate a video ad|Video]]
 - [[Integrate a rewarded video ad|Rewarded Video]]
-- [[Integrate a native ad|Native Ads]]
-- [[View the full list of callbacks|Advanced#callbacks]]
+- [[View the full list of callbacks|Callbacks]]
