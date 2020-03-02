@@ -38,7 +38,17 @@ Next, you need to display the rewarded ad to the user when they tap a button. Le
 
 ```javascript
 const showOpts = {
+    willDisplay: function(response) {
+    },
+    didDisplay: function(response) {
+    },
+    didFailToDisplay: function(error, response) {
+    },
+    didClick: function(response) {
+    }, 
     didValidateReward: function(response) {
+    },
+    didClose: function(response) {
     }
 };
 
