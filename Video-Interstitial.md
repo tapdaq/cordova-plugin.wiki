@@ -48,9 +48,22 @@ const loadOpts = {
 It is also possible to check the video is loaded before displaying it to the user, as shown below:
 
 ```javascript
+const showOpts = {
+    willDisplay: function(response) {
+    },
+    didDisplay: function(response) {
+    },
+    didFailToDisplay: function(error, response) {
+    },
+    didClick: function(response) {
+    },
+    didClose: function(response) {
+    }
+};
+
 if (Tapdaq.isVideoReady("my_video_tag", function(ready) {
     if (ready) {
-        Tapdaq.showVideo("my_video_tag");
+        Tapdaq.showVideo("my_video_tag", showOpts);
     }
 }))
 ```
