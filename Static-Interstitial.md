@@ -35,6 +35,19 @@ Tapdaq.loadInterstitial("my_interstitial_tag", loadOpts);
 
 To display the interstitial we recommend using the **didLoad** callback. Implement the following code inside your didLoad callback function:
 ```javascript
+const showOpts = {
+    willDisplay: function(response) {
+    },
+    didDisplay: function(response) {
+    },
+    didFailToDisplay: function(error, response) {
+    },
+    didClick: function(response) {
+    },
+    didClose: function(response) {
+    }
+};
+
 const loadOpts = {
     didLoad: function(response) {
         Tapdaq.showInterstitial("my_interstitial_tag");
