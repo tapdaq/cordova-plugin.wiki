@@ -3,15 +3,15 @@
 <!-- <skip> -->
 #### Contents
 
-- [1. Load the rewarded video](#1-load-the-rewarded-video)
-- [2. Display the rewarded video](#2-display-the-rewarded-video)
+- [1. Load](#1-load)
+- [2. Display](#2-display)
 - [3. Reward the user](#3-reward-the-user)
 - [4. Load another rewarded video on close](#4-load-another-rewarded-video-on-close)
 <!-- </skip> -->
 
 Rewarded video ads are full-screen videos that appear inside your application.
 
-## 1. Load the rewarded video
+## 1. Load
 
 To load a rewarded video, first create the following load callback object:
 
@@ -32,7 +32,7 @@ Once that is done, you can call the load method on the Tapdaq interface, passing
 Tapdaq.loadRewardedVideo("my_rewarded_tag", loadOpts);
 ```
 
-## 2. Display the rewarded video
+## 2. Display
 
 Next, you need to display the rewarded ad to the user when they tap a button. Let's say you linked a **tappedReward()** method to a button.
 
