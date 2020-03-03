@@ -95,7 +95,7 @@ cordova plugin add cordova-plugin-tapdaq-zplay
 
 #### D. Add AndroidX plugin (Android only)
 
-Tapdaq uses AndroidX, however some networks still rely on legacy libaries, to make them compatible in this library to enable jetifier:
+Tapdaq uses AndroidX, however some networks still rely on legacy libaries, to make them compatible add this library to enable jetifier:
 
 ```bash
 cordova plugin add cordova-plugin-androidx
