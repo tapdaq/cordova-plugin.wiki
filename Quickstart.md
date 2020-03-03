@@ -13,7 +13,7 @@
 
 We recommend the latest Cordova, this plugin supports **9.0.0** and above.
 - Cordova CLI: **9.0.0**
-- Cordova iOS: **5.1.1**
+- Cordova iOS: **5.0.1**
 - Cordova Android: **8.0.0**
 
 For iOS to integrate the latest Tapdaq SDK please make sure Deployment Target is **8.0** and **Xcode 11.0 or above** is used. In order to build an app using older Xcode versions bitcode must be disabled.
@@ -91,6 +91,22 @@ cordova plugin add cordova-plugin-tapdaq-unityads
 cordova plugin add cordova-plugin-tapdaq-vungle
 cordova plugin add cordova-plugin-tapdaq-youappi
 cordova plugin add cordova-plugin-tapdaq-zplay
+```
+
+#### D. Add AndroidX plugin (Android only)
+
+Tapdaq uses AndroidX, however some networks still rely on legacy libaries, to make them compatible in this library to enable jetifier:
+
+```bash
+cordova plugin add cordova-plugin-androidx
+```
+
+#### E. Add MultiDex support (Android only/Optional)
+
+Dex limits may be hit after including too many ad networks, this can be handled by enabling multidex like so:
+
+```bash
+cordova plugin add cordova-plugin-multidex
 ```
 
 ## 2. Initialise Tapdaq
