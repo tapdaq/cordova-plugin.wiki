@@ -68,7 +68,7 @@ sudo gem install cocoapods
 Navigate to your project, then add the Tapdaq Cordova plugin:
 
 ```bash
-cordova plugin add cordova-plugin-tapdaq
+cordova plugin add @tapdaq/cordova-sdk
 ```
 
 #### C. Add ad network adapters
@@ -76,21 +76,21 @@ cordova plugin add cordova-plugin-tapdaq
 To integrate an ad network adapter into your project, add any of the plugins below to your project:
 
 ```bash
-cordova plugin add cordova-plugin-tapdaq-adcolony
-cordova plugin add cordova-plugin-tapdaq-admob
-cordova plugin add cordova-plugin-tapdaq-applovin
-cordova plugin add cordova-plugin-tapdaq-chartboost
-cordova plugin add cordova-plugin-tapdaq-fan
-cordova plugin add cordova-plugin-tapdaq-inmobi
-cordova plugin add cordova-plugin-tapdaq-ironsource
-cordova plugin add cordova-plugin-tapdaq-maio
-cordova plugin add cordova-plugin-tapdaq-mintegral
-cordova plugin add cordova-plugin-tapdaq-tapjoy
-cordova plugin add cordova-plugin-tapdaq-tiktok
-cordova plugin add cordova-plugin-tapdaq-unityads
-cordova plugin add cordova-plugin-tapdaq-vungle
-cordova plugin add cordova-plugin-tapdaq-youappi
-cordova plugin add cordova-plugin-tapdaq-zplay
+cordova plugin add @tapdaq/cordova-adcolony-adapter
+cordova plugin add @tapdaq/cordova-admob-adapter
+cordova plugin add @tapdaq/cordova-applovin-adapter
+cordova plugin add @tapdaq/cordova-chartboost-adapter
+cordova plugin add @tapdaq/cordova-fan-adapter
+cordova plugin add @tapdaq/cordova-inmobi-adapter
+cordova plugin add @tapdaq/cordova-ironsource-adapter
+cordova plugin add @tapdaq/cordova-maio-adapter
+cordova plugin add @tapdaq/cordova-mintegral-adapter
+cordova plugin add @tapdaq/cordova-tapjoy-adapter
+cordova plugin add @tapdaq/cordova-tiktok-adapter
+cordova plugin add @tapdaq/cordova-unityads-adapter
+cordova plugin add @tapdaq/cordova-vungle-adapter
+cordova plugin add @tapdaq/cordova-youappi-adapter
+cordova plugin add @tapdaq/cordova-zplay-adapter
 ```
 
 #### D. Add AndroidX plugin (Android only)
