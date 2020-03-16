@@ -8,6 +8,7 @@
   - [[Banner]]
 - Testing
   - [[Debugging]]
+  - [[Test Mode]]
   - [[Examples]]
 - Advanced
   - [[Callbacks]]
