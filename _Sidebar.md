@@ -1,8 +1,13 @@
-- [[Quickstart]]
-- [[Static Interstitial]]
-- [[Video Interstitial]]
-- [[Rewarded Video]]
-- [[Banner]]
-- [[Debugging]]
-- [[Callbacks]]
-- [[User Privacy]]
+- Integration
+  - [[Quickstart]]
+  - [Changelog](https://github.com/tapdaq/cordova-plugin/blob/master/CHANGELOG.md)
+- Ad Units
+  - [[Static Interstitial]]
+  - [[Video Interstitial]]
+  - [[Rewarded Video]]
+  - [[Banner]]
+- Testing
+  - [[Debugging]]
+- Advanced
+  - [[Callbacks]]
+  - [[User Privacy]]
