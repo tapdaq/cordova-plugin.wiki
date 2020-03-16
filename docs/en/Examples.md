@@ -4,7 +4,7 @@
 - [Sample App](#sample-app)
 
 ### Sample App
-An app demonstrating all features of the Tapdaq Cordova Plugin can be found (here)[https://github.com/tapdaq/cordova-plugin]
+An app demonstrating all features of the Tapdaq Cordova Plugin can be found [here](https://github.com/tapdaq/cordova-plugin)
 
 ## Need help?
 
