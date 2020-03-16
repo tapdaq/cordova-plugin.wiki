@@ -8,6 +8,7 @@
   - [[Banner]]
 - Testing
   - [[Debugging]]
+  - [[Examples]]
 - Advanced
   - [[Callbacks]]
   - [[User Privacy]]
