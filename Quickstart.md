@@ -109,6 +109,8 @@ Dex limits may be hit after including too many ad networks, this can be handled 
 cordova plugin add cordova-plugin-multidex
 ```
 
+> The **cordova build** command may need to be run after adding this plugins
+
 ## 2. Initialise Tapdaq
 
 To add in your iOS and Android App ID and Client Key, simply add the following inside your **onDeviceReady()** method.
