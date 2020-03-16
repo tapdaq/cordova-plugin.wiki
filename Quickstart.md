@@ -109,7 +109,7 @@ Dex limits may be hit after including too many ad networks, this can be handled 
 cordova plugin add cordova-plugin-multidex
 ```
 
-> The **cordova build** command may need to be run after adding this plugins
+> The **cordova build** command may need to be run after adding plugins
 
 ## 2. Initialise Tapdaq
 
