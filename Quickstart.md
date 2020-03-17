@@ -106,7 +106,7 @@ cordova plugin add cordova-plugin-androidx
 Dex limits may be hit after including too many ad networks, this can be handled by enabling multidex like so:
 
 ```bash
-cordova plugin add cordova-plugin-multidex
+cordova plugin add cordova-plugin-enable-multidex
 ```
 
 > The **cordova build** command may need to be run after adding plugins
