@@ -30,11 +30,11 @@ var options = {
         clientKey: "YOUR_IOS_CLIENT_KEY",
         testDevices: [
             {
-                network: Tapdaq.AdNetworks.AdMob,
+                network: Tapdaq.AdNetwork.AdMob,
                 devices: ["YOUR_ADMOB_DEVICE_HASH"]
             },
             {
-                network: Tapdaq.AdNetworks.FacebookAN,
+                network: Tapdaq.AdNetwork.FacebookAN,
                 devices: ["YOUR_FB_DEVICE_HASH"]
             }
         ]
@@ -44,11 +44,11 @@ var options = {
         clientKey: "YOUR_ANDROID_CLIENT_KEY",
         testDevices: [
             {
-                network: Tapdaq.AdNetworks.AdMob,
+                network: Tapdaq.AdNetwork.AdMob,
                 devices: ["YOUR_ADMOB_DEVICE_HASH"]
             },
             {
-                network: Tapdaq.AdNetworks.FacebookAN,
+                network: Tapdaq.AdNetwork.FacebookAN,
                 devices: ["YOUR_FB_DEVICE_HASH"]
             }
         ]
