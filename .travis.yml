@@ -20,15 +20,18 @@ before_install:
 
 jobs:
   include:
-    - if: branch = master
+    -
+      if: branch = master
       script:
         - make ENV=production build_wiki
         - make ENV=production run
-    - if: branch = develop
+    -
+      if: branch = develop
       script:
         - make ENV=staging build_wiki
         - make ENV=staging run
-    - if: branch = feature/travis
+    -
+      if: branch = feature/travis
       script:
         - make ENV=staging build_wiki
         - make ENV=staging run
