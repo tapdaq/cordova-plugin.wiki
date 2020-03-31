@@ -6,6 +6,10 @@ env:
     - AWS_ACCESS_KEY_ID: mydockerid # Use travis encrypt
     - AWS_SECRET_ACCESS_KEY: password # Use travis encrypt
 
+before_install:
+  - pip install --user awscli
+  - export PATH=$PATH:$HOME/.local/bin
+    
 before_script:
   - make build_wiki
 
