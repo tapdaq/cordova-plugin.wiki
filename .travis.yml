@@ -1,0 +1,13 @@
+sudo: required
+services:
+  - docker
+env:
+  global:
+    - AWS_ACCESS_KEY_ID: mydockerid # Use travis encrypt
+    - AWS_SECRET_ACCESS_KEY: password # Use travis encrypt
+
+before_script:
+  - make build_wiki
+
+script:
+  - make run
