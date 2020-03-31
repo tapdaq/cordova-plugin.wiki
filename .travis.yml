@@ -1,15 +1,17 @@
 sudo: required
+
 services:
   - docker
+
 env:
-  global:
-    - AWS_ACCESS_KEY_ID: mydockerid # Use travis encrypt
-    - AWS_SECRET_ACCESS_KEY: password # Use travis encrypt
+  global: # AWS_ACCESS_ID & AWS_SECRET_ACCESS_KEY storedd in 1password if needed
+    - secure: Jr1UWNhZV3ZxaPwpzhJwmeALlh6cHxN24G+l91FvoSGN4CbFtMhBIppVhsVGsEfg1zsONAlbKi6NMDRyzxRMa96bxHyNemyZux6/AsDWglHb9aQOth16+/cj7+ClkLlPiCrl7ZCg3khtgADTRh6LLTGSUFhU5zI4E1c+uaw3kYOq94dWSUs6whYR/R+//mhDxQMmXlVzn83ui7ZK8KC2thCy6hYCp478nQI+syevtWvyYQQqn2vs/Awkoz1jS8vXtgatwDm1f9zekXDIvGjAVCKxGUIMxc36J7sX8GeN5FxvxW2OlV9a3vfcffwfSTnGsCuJEEiU/kbCZCk7yDuWsDKsYTCh5Nk8nbrY48/xxPj3Tyz6GY0AtFOtgw6lrJgVKgPPPA9J+SwNNVWIOV9o4au7nCLXhXRvlZaALhGUodlSZ2T/rR+uG7dGUQ5FssLHu7MM7Tx4849t6g+uUsSzMgHc+qVJQCMu+6SB031fMW9rVrUoH98L74GXPUOvSH4+W3RjZx/V3c5vHIaDD/0HOMkq1bmZ9vTCMuJB0bZB0ESrWCcPy6Z42YbahM05jMQctAdA58kiN5E2qYQxtJ1kR280uwvjiGjCNf23gYDHZVSJtyxMxZOasaCmQEj+rYpFIqgxpXKJRSgGgpvlu+Cvtq2tXtLjKkp77crPMpwfIhs=
+    - secure: awpxXz/k9wJG/K2V2BFuPOQiJbtyfxbRuqupIYP7M8AWDbxzWKO25reZoLublmqNRcz1Ax/O7F9Nv3uctw3xIZTsHVOlea1mDIlkYw7/+KGea6HLX9mNtP2teS3qJHemWdgkh3xQ6AHFEyGqj0dAYmiGmiTzBMo+6dHa0agwYC7rFkMdSEueReTYtzbcby4ub6/9QEcEhr3vLRT2s5rHAolprqLLFhz7o240RQA8Br099HwjqzyEhOLXhfurfVJvSE+UcPshNjVC1oPiRk8Y+NFuptbpmHuGd3P95ZmQV25k7kogjqc2toWUG+e+D77rxKljFoxZJVK6yRnhzCW53RH0hMAcC9WDL7zJJyO1TD9M2zXCmJg53LtdXEvyhz+QnW4o5CHt2OorhKTKNjsbvLRxFM4o0/m8xaADwVE5svP5CDXPeku8Kwza1jBqV1RRi+IXO1GWX2xaQnHAmJqdFU/tnHlMWs9D6+BziKLz0iSZ6StNoU36+6TScDJz1FRrboeMV4j+R1tqLF3BtqVNYVBnySDyZXQj5QfkemxKjdofAPph+lo3lf962lqpykDyCCNBF/tI2neW623s1g2KYbxjh6i1BJo0qB9RIj+06EIKgAS/Q0p135mpS7c7vYUEhT+2yUjHEOh0VY/Y52v1fdFN0ZugYlZwwOGZXFXi7J8=
 
 before_install:
   - pip install --user awscli
   - export PATH=$PATH:$HOME/.local/bin
-    
+
 before_script:
   - make build_wiki
 
