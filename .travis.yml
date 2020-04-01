@@ -5,13 +5,12 @@ stages:
   - name: deploy-production
     if: branch = master
   - name: deploy-staging
-    if: branch = develop OR branch = feature/travis
+    if: branch = develop
   
 branches:
   only:
   - master
   - develop
-  - feature/travis # remove after PR
   
 env:
   global: # AWS_ACCESS_ID & AWS_SECRET_ACCESS_KEY storedd in 1password if needed
