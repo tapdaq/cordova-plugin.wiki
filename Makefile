@@ -1,4 +1,4 @@
-project_name := $(shell node -e "console.log(require('./package.json').name);")
+project_name := "cordova-sdk"
 
 current_dir := $(shell pwd)
 
