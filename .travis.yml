@@ -4,11 +4,11 @@ services:
   - docker
 
 stages:
-  - name: deploy-staging
-    if: branch = develop OR branch = feature/travis
   - name: deploy-production
     if: branch = master
-
+  - name: deploy-staging
+    if: branch = develop OR branch = feature/travis
+  
 branches:
   only:
   - master
