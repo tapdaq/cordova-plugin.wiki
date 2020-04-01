@@ -3,6 +3,12 @@ sudo: required
 services:
   - docker
 
+stages:
+  - name: deploy-staging
+    if: branch = develop OR branch = feature/travis
+  - name: deploy-production
+    if: branch = master
+
 branches:
   only:
   - master
@@ -20,19 +26,11 @@ before_install:
 
 jobs:
   include:
-    -
-      if: branch = master
+    - stage: deploy-production
       script:
         - make ENV=production build_wiki
         - make ENV=production run
-    -
-      if: branch = develop
+    - stage: deploy-staging
       script:
         - make ENV=staging build_wiki
         - make ENV=staging run
-    -
-      if: branch = feature/travis
-      script:
-        - make ENV=staging build_wiki
-        - make ENV=staging run
-
