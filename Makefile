@@ -1,4 +1,4 @@
-project_name := "cordova-sdk"
+project_name := "cordova-sdk-wiki"
 
 current_dir := $(shell pwd)
 
