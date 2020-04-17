@@ -103,7 +103,7 @@ cordova plugin add @tapdaq/cordova-zplay-adapter
 // add this if you want to support Android
 cordova plugin add cordova-plugin-androidx
 cordova plugin add cordova-plugin-enable-multidex
-</code>
+    </code>
 </cordova-adapter-box>
 
 ## 1. Installation
