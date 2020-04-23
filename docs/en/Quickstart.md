@@ -38,7 +38,7 @@ The following networks have higher minimum requirements:
 |YouAppi    |16                   |Xcode 10.2|Deployment Target: 9.0   |
 |ZPlay      |16                   |Xcode 8.0 |Deployment Target: 8.0   |
 
-<!--- {template:cordova-download} -->
+
 
 ## 1. Installation
 
@@ -65,49 +65,71 @@ sudo gem install cocoapods
 
 #### B. Add Tapdaq SDK
 
-Navigate to your project, then add the Tapdaq Cordova plugin:
-
-```bash
+<cordova-adapter-box>
+    <manual>
+        false
+    </manual>
+    <adapters-title>
+        Select Adapters
+    </adapters-title>
+    <integrate-title>
+        To integrate an ad network adapter into your project, use the following commands
+    </integrate-title>
+    <code language="console">
 cordova plugin add @tapdaq/cordova-sdk
-```
 
-#### C. Add ad network adapters
-
-To integrate an ad network adapter into your project, add any of the plugins below to your project:
-
-```bash
+<show-if condition="adcolony">
 cordova plugin add @tapdaq/cordova-adcolony-adapter
+</show-if>
+<show-if condition="admob">
 cordova plugin add @tapdaq/cordova-admob-adapter
+</show-if>
+<show-if  condition="applovin">
 cordova plugin add @tapdaq/cordova-applovin-adapter
+</show-if>
+<show-if  condition="chartboost">
 cordova plugin add @tapdaq/cordova-chartboost-adapter
+</show-if>
+<show-if  condition="facebook">
 cordova plugin add @tapdaq/cordova-fan-adapter
+</show-if>
+<show-if  condition="inmobi">
 cordova plugin add @tapdaq/cordova-inmobi-adapter
+</show-if>
+<show-if  condition="ironsource">
 cordova plugin add @tapdaq/cordova-ironsource-adapter
+</show-if>
+<show-if  condition="maio">
 cordova plugin add @tapdaq/cordova-maio-adapter
+</show-if>
+<show-if  condition="mintegral">
 cordova plugin add @tapdaq/cordova-mintegral-adapter
+</show-if>
+<show-if  condition="tapjoy">
 cordova plugin add @tapdaq/cordova-tapjoy-adapter
+</show-if>
+<show-if  condition="tiktok">
 cordova plugin add @tapdaq/cordova-tiktok-adapter
+</show-if>
+<show-if  condition="unityads">
 cordova plugin add @tapdaq/cordova-unityads-adapter
+</show-if>
+<show-if  condition="vungle">
 cordova plugin add @tapdaq/cordova-vungle-adapter
+</show-if>
+<show-if  condition="youappi">
 cordova plugin add @tapdaq/cordova-youappi-adapter
+</show-if>
+<show-if  condition="zplay">
 cordova plugin add @tapdaq/cordova-zplay-adapter
-```
+</show-if>
 
-#### D. Add AndroidX plugin (Android only)
 
-Tapdaq uses AndroidX, however some networks still rely on legacy libaries, to make them compatible add this library to enable jetifier:
-
-```bash
+// add this if you want to support Android
 cordova plugin add cordova-plugin-androidx
-```
-
-#### E. Add MultiDex support (Android only/Optional)
-
-Dex limits may be hit after including too many ad networks, this can be handled by enabling multidex like so:
-
-```bash
 cordova plugin add cordova-plugin-enable-multidex
-```
+    </code>
+</cordova-adapter-box>
 
 > The **cordova build** command may need to be run after adding plugins
 
