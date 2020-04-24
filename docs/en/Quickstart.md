@@ -27,7 +27,7 @@ The following networks have higher minimum requirements:
 |AdColony   |14                   |Xcode 11.0|Deployment Target: 8.0   |
 |AdMob      |14                   |Xcode 10.0|Deployment Target: 8.0   |
 |AppLovin   |16                   |Xcode 8.0 |Deployment Target: 9.0   |
-|Chartboost |15                   |Xcode 8.0 |Deployment Target: 8.0   |
+|Chartboost |21                   |Xcode 8.0 |Deployment Target: 8.0   |
 |Facebook AN|14                   |Xcode 8.0 |Deployment Target: 9.0   |
 |InMobi     |15                   |Xcode 11.0|Deployment Target: 9.0   |
 |Maio       |16                   |Xcode 8.0 |Deployment Target: 8.0   |
