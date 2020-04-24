@@ -2,15 +2,59 @@
 
 <!-- <skip> -->
 #### Contents
-- [GDPR](#gdpr)
-- [COPPA](#age-restriction)
 - [AdMob Targeting](#admob-targeting)
+- [Age Restriction](#age-restriction)
+- [GDPR](#gdpr)
 - [UserId](#userid)
 
 <!-- </skip> -->
 The Tapdaq SDK will forward these settings to each network which is initialised each time they are set (either at initialisation or mid session).
 
 These values should be set when they are known, whether they are **True** or **False**, if left in their default **Unknown** state then each network will handle the user in their own way, therefore it is best to provide as much data as possible.
+
+## AdMob Targeting
+An AdMob content rating will be forwarded for every ad request to AdMob, to do this, set the value in the config either before Tapdaq has initialised or after like so:
+```javascript
+//After Tapdaq initialises
+Tapdaq.setAdMobContentRating("MA") //G PG T MA
+Tapdaq.setAgeRestrictedUser(Tapdaq.Status.FALSE); //COPPA/GDPR flag
+```
+
+The **tag_for_under_age_of_consent** flag will be sent to AdMob if the user is subject to GDPR and AgeRestrictedUser is set.
+The **ChildDirectedTreatment** COPPA flag will be sent if user is not known to be subject to GDPR and AgeRestrictedUser is set. Read more about AdMob Targeting [here](https://developers.google.com/admob/unity/targeting).
+
+## Age Restriction
+
+We will pass the *AgeRestrictedUser* flag to the following networks:
+
+- **AdMob**:
+  - Passed when user is not subject to GDPR
+- **AppLovin**:
+  - Android: passed when *UserSubjectToGDPR* is not UNKNOWN
+  - iOS: always passed
+- **Facebook Audience Network**:
+  - Always passed
+- **Tapjoy**:
+  - Always passed
+- **YouAppi**:
+  - Android: passed when *UserSubjectToGDPR* is not UNKNOWN
+  - iOS: always passed
+
+The *AgeRestrictedUser* flag can be used to help you comply with COPPA and other applicable age restrictions.
+
+### Set values on initialisation
+```javascript
+var config = {
+  isAgeRestrictedUser:Tapdaq.Status.TRUE
+};
+Tapdaq.init(config, opts);
+```
+
+### Updating Values
+```javascript
+Tapdaq.setAgeRestrictedUser(Tapdaq.Status.FALSE);
+```
+
 ## GDPR
 _For users within the EU._
 
@@ -47,48 +91,6 @@ For users outside of the EU **UserSubjectToGdpr** should be set to false
 For users inside of the EU **UserSubjectToGdpr** should be set to true, also **Consent** should be provided for YouAppi to intialise. Note the consent *MUST* be obtained from the user.
 
 If any other settings are provided, YouAppi will not be initialised and will not display ads.
-
-## Age Restriction
-
-We will pass the *AgeRestrictedUser* flag to the following networks:
-
-- **AdMob**:
-  - Passed when user is not subject to GDPR
-- **AppLovin**:
-  - Android: passed when *UserSubjectToGDPR* is not UNKNOWN
-  - iOS: always passed
-- **Facebook Audience Network**:
-  - Always passed
-- **Tapjoy**:
-  - Always passed
-- **YouAppi**:
-  - Android: passed when *UserSubjectToGDPR* is not UNKNOWN
-  - iOS: always passed
-
-The *AgeRestrictedUser* flag can be used to help you comply with COPPA and other applicable age restrictions.
-
-### Set values on initialisation
-```javascript
-var config = {
-  isAgeRestrictedUser:Tapdaq.Status.TRUE
-};
-Tapdaq.init(config, opts);
-```
-
-### Updating Values
-```javascript
-Tapdaq.setAgeRestrictedUser(Tapdaq.Status.FALSE);
-```
-## AdMob Targeting
-An AdMob content rating will be forwarded for every ad request to AdMob, to do this, set the value in the config either before Tapdaq has initialised or after like so:
-```javascript
-//After Tapdaq initialises
-Tapdaq.setAdMobContentRating("MA") //G PG T MA
-Tapdaq.setAgeRestrictedUser(Tapdaq.Status.FALSE); //COPPA/GDPR flag
-```
-
-The **tag_for_under_age_of_consent** flag will be sent to AdMob if the user is subject to GDPR and AgeRestrictedUser is set.
-The **ChildDirectedTreatment** COPPA flag will be sent if user is not known to be subject to GDPR and AgeRestrictedUser is set. Read more about AdMob Targeting [here](https://developers.google.com/admob/unity/targeting).
 
 ## UserId
 Developers may set a UserId within Tapdaq, this will be used for Server-side Rewards and can optionally be forwarded to other networks.
