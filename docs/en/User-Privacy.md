@@ -4,6 +4,7 @@
 #### Contents
 - [AdMob Targeting](#admob-targeting)
 - [Age Restriction](#age-restriction)
+- [CCPA](#ccpa)
 - [GDPR](#gdpr)
 - [UserId](#userid)
 
@@ -54,6 +55,39 @@ Tapdaq.init(config, opts);
 ```javascript
 Tapdaq.setAgeRestrictedUser(Tapdaq.Status.FALSE);
 ```
+
+## CCPA
+_For users within California affected by California Consumer Privacy Act_
+
+When *UserSubjectToUSPrivacy* & *USPrivacy* states are both true networks will be forwarded a *doNotSell* flag.
+### Set values on initialisation
+```javascript
+var config = {
+    ios: {},
+    android: {}
+    userSubjectToUSPrivacy: Tapdaq.Status.FALSE,
+    usPrivacy: Tapdaq.Status.FALSE
+};
+```
+
+### Updating Values
+```javascript
+// Setters
+Tapdaq.setUserSubjectToUSPrivacy(Tapdaq.Status.TRUE);
+Tapdaq.setUSPrivacy(Tapdaq.Status.TRUE);
+
+// Getters
+Tapdaq.userSubjectToUSPrivacyStatus(function (status) {
+  console.log("userSubjectToUSPrivacyStatus: " + status);
+});
+
+Tapdaq.usPrivacyStatus(function (status) {
+  console.log("usPrivacyStatus: " + status);
+});
+```
+
+_Flags are forwarded for the following networks: AdMob, IronSource & Mintegral_
+
 
 ## GDPR
 _For users within the EU._
