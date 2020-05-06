@@ -11,5 +11,6 @@
   - [[Test Mode]]
   - [[Examples]]
 - Advanced
+  - [[Ad Controls]]
   - [[Callbacks]]
   - [[User Privacy]]
