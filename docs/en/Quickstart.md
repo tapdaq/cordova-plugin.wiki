@@ -31,8 +31,8 @@ The following networks have higher minimum requirements:
 |Facebook AN|14                   |Xcode 8.0 |Deployment Target: 9.0   |
 |InMobi     |15                   |Xcode 11.0|Deployment Target: 9.0   |
 |Maio       |16                   |Xcode 8.0 |Deployment Target: 8.0   |
+|Pangle     |N/A                  |Xcode 10.0|Deployment Target: 8.0   |
 |Tapjoy     |14                   |Xcode 9.3 |Deployment Target: 8.0   |
-|TikTok     |N/A                  |Xcode 10.0|Deployment Target: 8.0   |
 |UnityAds   |14                   |Xcode 8.0 |Deployment Target: 9.0   |
 |Vungle     |14                   |Xcode 11.0|Deployment Target: 8.0   |
 |YouAppi    |16                   |Xcode 10.2|Deployment Target: 9.0   |
