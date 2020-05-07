@@ -105,11 +105,11 @@ cordova plugin add @tapdaq/cordova-maio-adapter
 <show-if  condition="mintegral">
 cordova plugin add @tapdaq/cordova-mintegral-adapter
 </show-if>
+<show-if  condition="tiktok">
+cordova plugin add @tapdaq/cordova-pangle-adapter
+</show-if>
 <show-if  condition="tapjoy">
 cordova plugin add @tapdaq/cordova-tapjoy-adapter
-</show-if>
-<show-if  condition="tiktok">
-cordova plugin add @tapdaq/cordova-tiktok-adapter
 </show-if>
 <show-if  condition="unityads">
 cordova plugin add @tapdaq/cordova-unityads-adapter
