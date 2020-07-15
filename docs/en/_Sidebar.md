@@ -1,6 +1,6 @@
 - Integration
   - [[Quickstart]]
-  - [Changelog](https://raw.githubusercontent.com/tapdaq/cordova-plugin/master/CHANGELOG.md)
+  - [Changelog](https://s3.us-east-2.amazonaws.com/cordova-sdk.tapdaq.com/CHANGELOG.md)
 - Ad Units
   - [[Static Interstitial]]
   - [[Video Interstitial]]
