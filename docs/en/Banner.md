@@ -105,10 +105,10 @@ See the [Callbacks] page for details on implementing callbacks.
 | Banner Size             | AdColony  | AppLovin      | Google AdMob  | Facebook Audience Network | InMobi | Mintegral | UnityAds |
 | ------------------------|:---------:|:-------------:|:-------------:|:-------------------------:| :-----:|:---------:|:--------:|
 | Standard                | 320x50    | 320x50        | 320x50        | 320x50                    | 320x50 | 320x50    | 320x50   |
-| Large                   | N/A       | 320x100       | N/A           | 320x90                    | N/A    | 320x90    | N/A      |
+| Large                   | N/A       | N/A           | 320x100       | 320x90                    | N/A    | 320x90    | N/A      |
 | Medium                  | 300x250   | 300x250       | 300x250       | 300x250                   | 300x250| 300x250   | N/A      |
-| Full                    | N/A       | 468x60        | N/A           | N/A                       | N/A    | N/A       | 468x60   |
-| Leaderboard             | 728x90    | 728x90        | N/A           | N/A                       | N/A    | 728x90    | 728x90   |
+| Full                    | N/A       | N/A           | 468x60        | N/A                       | N/A    | N/A       | 468x60   |
+| Leaderboard             | 728x90    | 728x90        | 728x90        | N/A                       | N/A    | 728x90    | 728x90   |
 | Smart                   | N/A       | various       | N/A           | N/A                       | N/A    | N/A       | N/A      |
 
 ## Need help?
