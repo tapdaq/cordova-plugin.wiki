@@ -4,6 +4,7 @@
 
 - [Display the debugger](#display-the-debugger)
 - [Adding test devices](#adding-test-devices)
+- [Network Status](#network-status)
 
 ## Display the debugger
 
@@ -75,6 +76,15 @@ D/AdSettings: Test mode device hash: 441g39532c1fy296e2840753c9c217b0
 
 // iOS Facebook
 [FBAudienceNetworkLog/FBAdSettings:133 thread:1] Test mode device hash: 0aaea61262f466eedc5efacf191bd33a321e676c
+```
+
+## Network Status
+The method **networkStatuses()** will return a list of all supported networks and their current status, as detailed in *Adapter Status* above. This will state if a network if successfully intergrated and initialised, or if not an error will be provided.
+
+```javascript
+Tapdaq.networkStatuses(function(value) {
+    console.log("Network Statuses: " + JSON.stringify(value));
+});
 ```
 
 ## What's next?
