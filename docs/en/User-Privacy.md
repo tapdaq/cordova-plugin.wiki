@@ -27,14 +27,15 @@ The **ChildDirectedTreatment** COPPA flag will be sent if user is not known to b
 ## Age Restriction
 
 We will pass the *AgeRestrictedUser* flag to the following networks:
-
+- **AdColony**:
+  - Passed when *UserSubjectToGDPR* is FALSE and *AgeRestrictedUser* is not UNKNOWN
 - **AdMob**:
   - Passed when user is not subject to GDPR
 - **AppLovin**:
   - Android: passed when *UserSubjectToGDPR* is not UNKNOWN
   - iOS: always passed
 - **Facebook Audience Network**:
-  - Always passed
+  - Passed when *UserSubjectToGDPR* is false and *AgeRestrictedUser* not UNKNOWN
 - **Tapjoy**:
   - Always passed
 - **YouAppi**:
@@ -86,8 +87,18 @@ Tapdaq.usPrivacyStatus(function (status) {
 });
 ```
 
-_Flags are forwarded for the following networks: AdMob, IronSource & Mintegral_
+### IAB String
+For AdColony & Tapjoy the adapter will send an IAB String in the following scenarios:
 
+```
+if UserSubjectToUSPrivacy == TRUE AND DoNotSell == TRUE
+  then "1NYN"
+if UserSubjectToUSPrivacy == TRUE AND DoNotSell == FALSE
+  then "1NNN"
+else "1---"
+```
+
+_Flags are forwarded for the following networks: AdColony, AdMob, Chartboost, Facebook Audience Network, IronSource, Mintegral, Tapjoy & Vungle._
 
 ## GDPR
 _For users within the EU._
