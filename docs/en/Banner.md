@@ -109,7 +109,7 @@ See the [Callbacks] page for details on implementing callbacks.
 | Medium                  | 300x250   | 300x250       | 300x250       | 300x250                   | 300x250| 300x250   | N/A      |
 | Full                    | N/A       | N/A           | 468x60        | N/A                       | N/A    | N/A       | 468x60   |
 | Leaderboard             | 728x90    | 728x90        | 728x90        | N/A                       | N/A    | 728x90    | 728x90   |
-| Smart                   | N/A       | various       | N/A           | N/A                       | N/A    | N/A       | N/A      |
+| Smart                   | N/A       | N/A           | various       | various                   | N/A    | N/A       | N/A      |
 
 ## Need help?
 
