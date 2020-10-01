@@ -12,9 +12,9 @@
 <!-- </skip> -->
 
 We recommend the latest Cordova, this plugin supports **9.0.0** and above.
-- Cordova CLI: **9.0.0**
-- Cordova iOS: **5.0.1**
-- Cordova Android: **8.0.0**
+- Cordova CLI: **10.0.0**
+- Cordova iOS: **6.0.0**
+- Cordova Android: **9.0.0**
 
 For iOS to integrate the latest Tapdaq SDK please make sure Deployment Target is **8.0** and **Xcode 11.0 or above** is used. In order to build an app using older Xcode versions bitcode must be disabled.
 
@@ -34,9 +34,8 @@ The following networks have higher minimum requirements:
 |Pangle     |N/A                  |Xcode 10.0|Deployment Target: 8.0   |
 |Tapjoy     |14                   |Xcode 9.3 |Deployment Target: 8.0   |
 |UnityAds   |14                   |Xcode 8.0 |Deployment Target: 9.0   |
-|Vungle     |14                   |Xcode 11.0|Deployment Target: 8.0   |
+|Vungle     |14                   |Xcode 12.0|Deployment Target: 8.0   |
 |YouAppi    |16                   |Xcode 10.2|Deployment Target: 9.0   |
-|ZPlay      |16                   |Xcode 8.0 |Deployment Target: 8.0   |
 
 
 
@@ -102,9 +101,6 @@ cordova plugin add @tapdaq/cordova-ironsource-adapter
 <show-if  condition="maio">
 cordova plugin add @tapdaq/cordova-maio-adapter
 </show-if>
-<show-if  condition="mintegral">
-cordova plugin add @tapdaq/cordova-mintegral-adapter
-</show-if>
 <show-if  condition="tiktok">
 cordova plugin add @tapdaq/cordova-pangle-adapter
 </show-if>
@@ -119,9 +115,6 @@ cordova plugin add @tapdaq/cordova-vungle-adapter
 </show-if>
 <show-if  condition="youappi">
 cordova plugin add @tapdaq/cordova-youappi-adapter
-</show-if>
-<show-if  condition="zplay">
-cordova plugin add @tapdaq/cordova-zplay-adapter
 </show-if>
 
 
