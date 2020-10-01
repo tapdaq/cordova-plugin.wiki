@@ -104,8 +104,6 @@ Set via the InMobi dashboard on a *Placement level*
 Set via the IronSource dashboard on an *App/Ad Unit level*
 ## Maio
 Set via the SDK, enable Tapdaq Debug mode for testing.
-## Mintegral
-No test mode available.
 ## Tapjoy
 Full details in their [documentation](https://dev.tapjoy.com/setting-test-devices/)
 
@@ -116,5 +114,3 @@ Set via the UnityAds dashboard on an *App/Project level*
 Set via the Vungle dashboard on an *App level*
 ## YouAppi
 Set via the YouAppi dashboard on an *App level*
-## ZPlay
-Some test credentials are available in their [documentation](https://github.com/zplayads/PlayableAdsDemo-android/blob/master/README-EN.md#5-test)
