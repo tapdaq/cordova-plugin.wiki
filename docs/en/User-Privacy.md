@@ -98,7 +98,7 @@ if UserSubjectToUSPrivacy == TRUE AND DoNotSell == FALSE
 else "1---"
 ```
 
-_Flags are forwarded for the following networks: AdColony, AdMob, Chartboost, Facebook Audience Network, IronSource, Mintegral, Tapjoy & Vungle._
+_Flags are forwarded for the following networks: AdColony, AdMob, Chartboost, Facebook Audience Network, IronSource, Tapjoy & Vungle._
 
 ## GDPR
 _For users within the EU._
@@ -119,16 +119,6 @@ Consent can be updated mid session as well as at initialisation, it can be set a
 Tapdaq.setUserSubjectToGDPR(Tapdaq.Status.TRUE);
 Tapdaq.setConsent(Tapdaq.Status.TRUE);
 ```
-
-#### Mintegral
-
-If you are using Mintegral you must carefully set these values or you will not receive ads.
-
-For users outside the EU *UserSubjectToGDPR* must be set to FALSE.
-
-For users inside the EU *UserSubjectToGDPR* must be TRUE with *ConsentGiven* also TRUE to receive ads.
-
-Please do not leave *UserSubjectToGDPR* in an UNKNOWN state or you will not receive ads.
 
 #### YouAppi
 For all users, Tapdaq's GDPR settings must be set to something other than unknown before initialising for YouAppi to function.
