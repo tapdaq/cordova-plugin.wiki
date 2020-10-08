@@ -126,6 +126,49 @@ cordova plugin add cordova-plugin-enable-multidex
 
 > The **cordova build** command may need to be run after adding plugins
 
+### C. Add SKAdNetworkIds 
+iOS 14 [Apple documentation](https://developer.apple.com/documentation/storekit/skadnetwork/configuring_the_participating_apps) recommends adding SKAdNetworkIds for each network which has been integrated, these ID's may change so please check the documentation for the latest ID's.
+
+`SKAdNetworkItems` key should be added to the app's **Info.plist** with type *array*. For each network ID a *dictionary* item should be added. Each dictionary should containt a single key-value pair with the key `SKAdNetworkIdentifier` and value being the ID string.
+This can be done via the **Config.xml** like so:
+
+```xml
+<widget>
+    <platform name="ios">
+        <config-file target="*-Info.plist" parent="SKAdNetworkItems">
+            <array>
+                <dict>
+                    <key>SKAdNetworkIdentifier</key>
+                    <string>zzzzz.skadnetwork</string>
+                </dict>
+                <dict>
+                    <key>SKAdNetworkIdentifier</key>
+                    <string>xxxxx.skadnetwork</string>
+                </dict>
+            </array>
+        </config-file>
+    </platform>
+</widget>
+```
+
+All of the ID's are maintained in this [document](https://docs.google.com/spreadsheets/d/1TEFeARVRN4KFwigfX3QPveED94RJnXDY3psB1QMqRs4/edit?usp=sharing) and can also be found on each networks documentation
+
+| Network     | ID                     | Link           |
+|:-----------:|:----------------------:|:--------------:|
+| AdColony    | Multiple               | [Docs](https://github.com/AdColony/AdColony-iOS-SDK/wiki/Project-Setup#step-4-configuring-ad-networks) |
+| AdMob       | cstr6suwn9.skadnetwork | [Docs](https://developers.google.com/admob/ios/ios14) |
+| AppLovin    | N/A                    | [Docs](https://dash.applovin.com/docs/integration#iosIntegration) |
+| Chartboost  | Multiple               | [Docs](http://answers.chartboost.com/en-us/child_article/ios-14#skadid) |
+| Facebook AN | Pending                | [Docs](https://developers.facebook.com/docs/audience-network/overview) |
+| InMobi      | Multiple               | [Docs](https://support.inmobi.com/monetize/ios-guidelines/preparing-for-ios-14) |
+| IronSource  | SU67R6K2V3.skadnetwork | [Docs](https://developers.ironsrc.com/ironsource-mobile/ios/ironsource-sdk7-update-guide/#step-1)|
+| Maio        | N/A                    | [Docs](https://github.com/imobile-maio/maio-iOS-SDK) |
+| Pangle      | Multiple               | [Docs](https://www.pangle.cn/union/media/union/download/detail?id=23&osType=ios) |
+| Tapjoy      | Multiple               | [Docs](https://dev.tapjoy.com/sdk-integration/ios/getting-started-guide-publishers-ios/#update_your_infoplist_with_tapjoys_skadnetwork_keys) |
+| UnityAds    | Multiple               | [Docs](https://unityads.unity3d.com/help/ios/skadnetwork-ids) |
+| Vungle      | Multiple               | [Docs](https://support.vungle.com/hc/en-us/articles/360047716972#skadnetwork-ids-0-1) |
+| YouAppi     | N/A                    | [Docs](http://support.youappi.com/knowledgebase/ios-sdk/) |
+
 ## 2. Initialise Tapdaq
 
 To add in your iOS and Android App ID and Client Key, simply add the following inside your **onDeviceReady()** method.
