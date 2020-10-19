@@ -126,7 +126,7 @@ cordova plugin add cordova-plugin-enable-multidex
 > The **cordova build** command may need to be run after adding plugins
 
 ### C. Enable AndroidX
-Tapdaq Android requires AndroidX.
+Tapdaq Android requires AndroidX, enable it in one of the following ways:
 #### Cordova-Android 9.0.0 and above
 In the config.xml add the following preference:
 ```xml
