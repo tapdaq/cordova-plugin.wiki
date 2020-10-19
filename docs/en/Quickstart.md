@@ -119,14 +119,27 @@ cordova plugin add @tapdaq/cordova-youappi-adapter
 
 
 // add this if you want to support Android
-cordova plugin add cordova-plugin-androidx
 cordova plugin add cordova-plugin-enable-multidex
     </code>
 </cordova-adapter-box>
 
 > The **cordova build** command may need to be run after adding plugins
 
-### C. Add SKAdNetworkIds 
+### C. Enable AndroidX
+Tapdaq Android requires AndroidX.
+#### Cordova-Android 9.0.0 and above
+In the config.xml add the following preference:
+```xml
+<widget>
+    <preference name="AndroidXEnabled" value="true" />
+</widget>
+```
+#### Cordova-Android pre 9.0.0
+Add this plugin (or alternative) to enable AndroidX 
+```
+cordova plugin add cordova-plugin-androidx
+```
+### D. Add SKAdNetworkIds 
 iOS 14 [Apple documentation](https://developer.apple.com/documentation/storekit/skadnetwork/configuring_the_participating_apps) recommends adding SKAdNetworkIds for each network which has been integrated, these ID's may change so please check the documentation for the latest ID's.
 
 `SKAdNetworkItems` key should be added to the app's **Info.plist** with type *array*. For each network ID a *dictionary* item should be added. Each dictionary should containt a single key-value pair with the key `SKAdNetworkIdentifier` and value being the ID string.
