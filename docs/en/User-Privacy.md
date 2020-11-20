@@ -5,6 +5,7 @@
 - [AdMob Targeting](#admob-targeting)
 - [Age Restriction](#age-restriction)
 - [CCPA](#ccpa)
+- [Facebook Audience Network Tracking](#facebook-audience-network-tracking)
 - [GDPR](#gdpr)
 - [UserId](#userid)
 
@@ -99,6 +100,25 @@ else "1---"
 ```
 
 _Flags are forwarded for the following networks: AdColony, AdMob, Chartboost, Facebook Audience Network, IronSource, Tapjoy & Vungle._
+
+## Facebook Audience Network Tracking
+As of Tapdaq 4.3.1 (FAN 6.2.0), for iOS 14+ Facebook Audience Network require permission to serve personalized ads, to do this set the **Advertiser Tracking** flag to **TRUE**.
+
+See [Facebook Audience Network](https://developers.facebook.com/docs/audience-network/guides/advertising-tracking-enabled) documentation for further details
+
+### Set values on initialisation
+
+```javascript
+var config = {
+  advertiserTracking:Tapdaq.Status.TRUE
+};
+Tapdaq.init(config, opts);
+```
+### Updating Values
+
+```javascript
+Tapdaq.setAdvertiserTracking(Tapdaq.Status.TRUE);
+```
 
 ## GDPR
 _For users within the EU._
