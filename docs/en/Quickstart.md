@@ -175,7 +175,7 @@ All of the ID's are maintained in this [document](https://docs.google.com/spread
 | Facebook AN | Pending                | [Docs](https://developers.facebook.com/docs/audience-network/overview) |
 | InMobi      | Multiple               | [Docs](https://support.inmobi.com/monetize/ios-guidelines/preparing-for-ios-14) |
 | IronSource  | SU67R6K2V3.skadnetwork | [Docs](https://developers.ironsrc.com/ironsource-mobile/ios/ironsource-sdk7-update-guide/#step-1)|
-| Maio        | N/A                    | [Docs](https://github.com/imobile-maio/maio-iOS-SDK) |
+| Maio        | v4nxqhlyqp.skadnetwork | [Docs](https://github.com/imobile-maio/maio-iOS-SDK) |
 | Pangle      | Multiple               | [Docs](https://www.pangle.cn/union/media/union/download/detail?id=23&osType=ios) |
 | Tapjoy      | Multiple               | [Docs](https://dev.tapjoy.com/sdk-integration/ios/getting-started-guide-publishers-ios/#update_your_infoplist_with_tapjoys_skadnetwork_keys) |
 | UnityAds    | Multiple               | [Docs](https://unityads.unity3d.com/help/ios/skadnetwork-ids) |
