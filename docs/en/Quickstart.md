@@ -121,15 +121,7 @@ cordova plugin add @tapdaq/cordova-youappi-adapter
 </cordova-adapter-box>
 > The **cordova build** command may need to be run after adding plugins
 
-### C. Enable Multidex
-For large Android projects which include over 65k references, [multidex](https://developer.android.com/studio/build/multidex) may be necessary. To enable it, simply add this plugin (or alternative). 
-
-_Note: This is not necessary for iOS only projects_
-```
-cordova plugin add cordova-plugin-enable-multidex
-```
-
-### D. Enable AndroidX
+### C. Enable AndroidX
 Tapdaq Android requires AndroidX, enable it in one of the following ways:
 #### Cordova-Android 9.0.0 and above
 In the config.xml add the following preference:
@@ -143,6 +135,15 @@ Add this plugin (or alternative) to enable AndroidX
 ```
 cordova plugin add cordova-plugin-androidx
 ```
+
+### D. Enable Multidex
+For large Android projects which include over 65k references, [multidex](https://developer.android.com/studio/build/multidex) may be necessary. To enable it, simply add this plugin (or alternative). 
+
+_Note: This is not necessary for iOS only projects_
+```
+cordova plugin add cordova-plugin-enable-multidex
+```
+
 ### E. Add SKAdNetworkIds 
 iOS 14 [Apple documentation](https://developer.apple.com/documentation/storekit/skadnetwork/configuring_the_participating_apps) recommends adding SKAdNetworkIds for each network which has been integrated, these ID's may change so please check the documentation for the latest ID's.
 
