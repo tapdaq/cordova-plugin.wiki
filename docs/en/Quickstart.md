@@ -179,7 +179,7 @@ All of the ID's are maintained in this [document](https://docs.google.com/spread
 | Chartboost  | Multiple               | [Docs](http://answers.chartboost.com/en-us/child_article/ios-14#skadid) |
 | Facebook AN | Multiple               | [Docs](https://developers.facebook.com/docs/audience-network/guides/SKAdNetwork) |
 | InMobi      | Multiple               | [Docs](https://support.inmobi.com/monetize/ios-guidelines/preparing-for-ios-14) |
-| IronSource  | SU67R6K2V3.skadnetwork | [Docs](https://developers.ironsrc.com/ironsource-mobile/ios/ironsource-sdk7-update-guide/#step-1)|
+| IronSource  | su67r6k2v3.skadnetwork | [Docs](https://developers.ironsrc.com/ironsource-mobile/ios/ironsource-sdk7-update-guide/#step-1)|
 | Maio        | v4nxqhlyqp.skadnetwork | [Docs](https://github.com/imobile-maio/maio-iOS-SDK) |
 | Pangle      | Multiple               | [Docs](https://www.pangle.cn/union/media/union/download/detail?id=23&osType=ios) |
 | Tapjoy      | Multiple               | [Docs](https://dev.tapjoy.com/sdk-integration/ios/getting-started-guide-publishers-ios/#update_your_infoplist_with_tapjoys_skadnetwork_keys) |
