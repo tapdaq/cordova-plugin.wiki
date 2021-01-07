@@ -24,13 +24,13 @@ The following networks have higher minimum requirements:
 
 |**Network**|**Android API Level**|**Xcode** |**iOS Deployment Target**|
 |-----------|---------------------|----------|-------------------------|
-|AdColony   |14                   |Xcode 11.0|Deployment Target: 8.0   |
-|AdMob      |16                   |Xcode 10.0|Deployment Target: 8.0   |
+|AdColony   |14                   |Xcode 12.0|Deployment Target: 9.0   |
+|AdMob      |16                   |Xcode 11.0|Deployment Target: 9.0   |
 |AppLovin   |16                   |Xcode 8.0 |Deployment Target: 9.0   |
-|Chartboost |21                   |Xcode 8.0 |Deployment Target: 8.0   |
+|Chartboost |21                   |Xcode 8.0 |Deployment Target: 10.0  |
 |Facebook AN|14                   |Xcode 8.0 |Deployment Target: 9.0   |
 |InMobi     |15                   |Xcode 11.0|Deployment Target: 9.0   |
-|Maio       |16                   |Xcode 8.0 |Deployment Target: 8.0   |
+|Maio       |16                   |Xcode 11.0|Deployment Target: 8.0   |
 |Pangle     |N/A                  |Xcode 10.0|Deployment Target: 8.0   |
 |Tapjoy     |14                   |Xcode 9.3 |Deployment Target: 8.0   |
 |UnityAds   |14                   |Xcode 8.0 |Deployment Target: 9.0   |
