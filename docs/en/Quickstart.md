@@ -16,7 +16,7 @@ We recommend the latest Cordova, this plugin supports **9.0.0** and above.
 - Cordova iOS: **6.0.0**
 - Cordova Android: **9.0.0**
 
-For iOS to integrate the latest Tapdaq SDK please make sure Deployment Target is **8.0** and **Xcode 11.0 or above** is used. In order to build an app using older Xcode versions bitcode must be disabled.
+For iOS to integrate the latest Tapdaq SDK, the Deployment target must be 8.0 or higher and be built with Xcode 11.0 or newer. If using an older version of Xcode then bitcode must be disabled.
 
 For Android the minimum version support is **API level 14**.
 
