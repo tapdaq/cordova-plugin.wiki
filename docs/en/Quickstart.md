@@ -175,7 +175,7 @@ All of the ID's are maintained in this [document](https://docs.google.com/spread
 |:-----------:|:----------------------:|:--------------:|
 | AdColony    | Multiple               | [Docs](https://github.com/AdColony/AdColony-iOS-SDK/wiki/Project-Setup#step-4-configuring-ad-networks) |
 | AdMob       | cstr6suwn9.skadnetwork | [Docs](https://developers.google.com/admob/ios/ios14) |
-| AppLovin    | N/A                    | [Docs](https://dash.applovin.com/docs/integration#iosIntegration) |
+| AppLovin    | Multiple               | [Docs](https://dash.applovin.com/docs/integration#iosIntegration) |
 | Chartboost  | Multiple               | [Docs](http://answers.chartboost.com/en-us/child_article/ios-14#skadid) |
 | Facebook AN | Multiple               | [Docs](https://developers.facebook.com/docs/audience-network/guides/SKAdNetwork) |
 | InMobi      | Multiple               | [Docs](https://support.inmobi.com/monetize/ios-guidelines/preparing-for-ios-14) |
